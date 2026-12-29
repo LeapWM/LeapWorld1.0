@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="LeapWorld 1.0 combines scene reconstruction, controllable video generation and closed-loop driving simulation.">
+<meta name="theme-color" content="#060d0b">
+<title>LeapWorld 1.0 · A Reconstructive Driving World Model</title>
+<link rel="icon" href="assets/leapmotor-tab.ico" type="image/x-icon">
+<link rel="apple-touch-icon" href="assets/leapmotor-tab.png">
+<meta name="author" content="Leap-WorldModel Team, LEAPMOTOR Inc.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400..700;1,400..600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<script>document.documentElement.classList.add("js");</script>
+<link rel="stylesheet" href="style.css">
+<script src="language.js"></script>
+<script src="content.js" defer></script>
+<script src="film.js" defer></script>
+<style>.top .language{margin-left:auto}</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top" id="top">
+  <a class="brand" href="#top"><img class="leapmotor-logo" src="assets/leapmotor.svg" width="187" height="20" alt="Leapmotor"></a>
+  <div class="language"><span aria-current="true">EN</span><a id="switch-language" href="zh.html" lang="zh-CN" hreflang="zh-CN">中文</a></div>
+</header>
+<main id="main">
+<section class="masthead" aria-labelledby="hero-title">
+  <div class="cover has-video">
+    <img class="cover-photo" src="assets/hero.jpg" alt="Concept illustration of a city road after rain, with buildings resolving into points.">
+    <canvas id="drive-film" aria-hidden="true"></canvas>
+    <canvas id="drive-film-3d" aria-hidden="true"></canvas>
+    <video id="drive-video" muted loop autoplay playsinline preload="metadata" poster="assets/hero-film-poster.jpg"></video>
+    <div class="cover-shade"></div>
+    <div class="film-strip wrap">
+      <div class="film-meta"><span id="film-caption">Real capture · points and Gaussians · driving view</span><span class="film-actions"><button type="button" id="film-open">Watch full film</button><button type="button" id="film-play">Pause film</button></span></div>
+    </div>
+  </div>
+  <div class="cover-copy wrap">
+    <div class="hero-eyebrow"><span class="pulse-dot" aria-hidden="true"></span>Leap-WorldModel Team · LEAPMOTOR Inc.<span class="sep" aria-hidden="true"></span>Technical report · Nov 2026</div>
+    <h1 id="hero-title">LeapWorld <em>1.0</em></h1>
+    <div class="hero-grid">
+      <p class="cover-sub">A controllable, reconstructive world model for driving.</p>
+      <div class="hero-aside">
+        <p class="cover-desc">Reconstruct a recorded road in 3D and generate synchronized observations from seven cameras as a driving policy takes a new trajectory.</p>
+      </div>
+    </div>
+    <dl class="hero-meta">
+      <div><dt>7</dt><dd>synchronized cameras</dd></div>
+      <div><dt>2.1M</dt><dd>source clips</dd></div>
+      <div><dt>3</dt><dd>modules · rec / fm / sim</dd></div>
+    </dl>
+  </div>
+</section>
+<dialog class="film-dialog" id="film-dialog" aria-label="LeapWorld 1.0 concept film">
+  <div class="film-dialog-head"><span>LeapWorld 1.0 · Film</span><button type="button" id="film-dialog-close" aria-label="Close film">Close ✕</button></div>
+  <video controls controlslist="nodownload noplaybackrate noremoteplayback" disablepictureinpicture playsinline preload="metadata" poster="assets/kepler-promo-poster.jpg">
+    <source src="kepler-promo-v20.mp4" type="video/mp4">
+  </video>
+</dialog>
+</main>
+</body>
+</html>
