@@ -3,26 +3,51 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="LeapWorld 1.0 combines scene reconstruction, controllable video generation and closed-loop driving simulation.">
+<meta name="description" content="LeapWorld 1.0 reconstructs recorded driving scenes, generates controllable multi-view video and simulates closed-loop driving.">
 <meta name="theme-color" content="#060d0b">
-<title>LeapWorld 1.0 · A Reconstructive Driving World Model</title>
+<title>LeapWorld 1.0 · A World Model for Interactive Driving in Reconstructed Scenes</title>
 <link rel="icon" href="assets/leapmotor-tab.ico" type="image/x-icon">
 <link rel="apple-touch-icon" href="assets/leapmotor-tab.png">
 <meta name="author" content="Leap-WorldModel Team, LEAPMOTOR Inc.">
+<link rel="canonical" href="https://leapwm.github.io/LeapWorld1.0/">
+<link rel="alternate" hreflang="en" href="https://leapwm.github.io/LeapWorld1.0/">
+<link rel="alternate" hreflang="zh-CN" href="https://leapwm.github.io/LeapWorld1.0/zh.html">
+<link rel="alternate" hreflang="x-default" href="https://leapwm.github.io/LeapWorld1.0/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LeapWorld 1.0">
+<meta property="og:title" content="LeapWorld 1.0 · A World Model for Interactive Driving in Reconstructed Scenes">
+<meta property="og:description" content="LeapRec reconstructs recorded driving scenes, LeapFM generates controllable seven-camera video, and LeapSim closes the loop between policy actions and observations.">
+<meta property="og:url" content="https://leapwm.github.io/LeapWorld1.0/">
+<meta property="og:image" content="https://leapwm.github.io/LeapWorld1.0/assets/og-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_CN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="LeapWorld 1.0 · A World Model for Interactive Driving in Reconstructed Scenes">
+<meta name="twitter:description" content="LeapRec reconstructs recorded driving scenes, LeapFM generates controllable seven-camera video, and LeapSim closes the loop between policy actions and observations.">
+<meta name="twitter:image" content="https://leapwm.github.io/LeapWorld1.0/assets/og-card.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400..700;1,400..600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <script>document.documentElement.classList.add("js");</script>
-<link rel="stylesheet" href="style.css">
-<script src="language.js"></script>
-<script src="content.js" defer></script>
-<script src="film.js" defer></script>
-<style>.top .language{margin-left:auto}</style>
+<link rel="stylesheet" href="style.css?v=20261231b">
+<script src="language.js?v=20261231b"></script>
+<script src="content.js?v=20261231b" defer></script>
+<script src="film.js?v=20261231b" defer></script>
+<script src="reconstruction.js?v=20261231b" defer></script>
+<script src="simulation-media.js?v=20261231b" defer></script>
+<script src="signal-motion.js?v=20261231b" defer></script>
+<script src="signal-bev.js?v=20261231b" defer></script>
+<script src="scene-edit.js?v=20261231b" defer></script>
+<script src="site.js?v=20261231b" defer></script>
+<script src="motion.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="top" id="top">
-  <a class="brand" href="#top"><img class="leapmotor-logo" src="assets/leapmotor.svg" width="187" height="20" alt="Leapmotor"></a>
+  <a class="brand" href="#top"><img class="leapmotor-logo" src="assets/leapmotor-light.png" width="720" height="128" alt="Leapmotor"></a>
+  <nav aria-label="Main navigation"><a href="#demos">Demos</a><a href="#weather">Weather</a><a href="#simulation">Simulation</a><a href="#overview">Method</a><a href="#data">Data</a><a href="#evaluation">Evaluation</a><a href="#outlook">2.0 outlook</a><a href="#release">Report</a></nav>
   <div class="language"><span aria-current="true">EN</span><a id="switch-language" href="zh.html" lang="zh-CN" hreflang="zh-CN">中文</a></div>
 </header>
 <main id="main">
@@ -30,7 +55,6 @@
   <div class="cover has-video">
     <img class="cover-photo" src="assets/hero.jpg" alt="Concept illustration of a city road after rain, with buildings resolving into points.">
     <canvas id="drive-film" aria-hidden="true"></canvas>
-    <canvas id="drive-film-3d" aria-hidden="true"></canvas>
     <video id="drive-video" muted loop autoplay playsinline preload="metadata" poster="assets/hero-film-poster.jpg"></video>
     <div class="cover-shade"></div>
     <div class="film-strip wrap">
@@ -38,17 +62,18 @@
     </div>
   </div>
   <div class="cover-copy wrap">
-    <div class="hero-eyebrow"><span class="pulse-dot" aria-hidden="true"></span>Leap-WorldModel Team · LEAPMOTOR Inc.<span class="sep" aria-hidden="true"></span>Technical report · Nov 2026</div>
+    <div class="hero-eyebrow"><span class="pulse-dot" aria-hidden="true"></span>Leap-WorldModel Team · LEAPMOTOR Inc.<span class="sep" aria-hidden="true"></span>Technical report · December 2026</div>
     <h1 id="hero-title">LeapWorld <em>1.0</em></h1>
     <div class="hero-grid">
       <p class="cover-sub">A controllable, reconstructive world model for driving.</p>
       <div class="hero-aside">
         <p class="cover-desc">Reconstruct a recorded road in 3D and generate synchronized observations from seven cameras as a driving policy takes a new trajectory.</p>
+        <div class="actions"><a class="button primary" href="#method">Explore the method <span aria-hidden="true">→</span></a><a class="button" href="#demos">View demos</a></div>
       </div>
     </div>
     <dl class="hero-meta">
       <div><dt>7</dt><dd>synchronized cameras</dd></div>
-      <div><dt>2.1M</dt><dd>source clips</dd></div>
+      <div><dt>1.8M</dt><dd>source clips</dd></div>
       <div><dt>3</dt><dd>modules · rec / fm / sim</dd></div>
     </dl>
   </div>
@@ -59,6 +84,439 @@
     <source src="kepler-promo-v20.mp4" type="video/mp4">
   </video>
 </dialog>
+<section id="demos" class="showcase section" aria-labelledby="demos-title">
+  <div class="wrap">
+    <div class="chapter" data-reveal>
+      <div><span class="eyebrow">01 · Demonstrations</span><h2 id="demos-title">Reconstruction &amp; generation</h2></div>
+      <p>Recorded streets are rebuilt as editable 3D assets, then re-rendered along new trajectories and weather conditions.</p>
+    </div>
+    <div class="gallery mapping-gallery" data-reveal style="--d:160ms">
+      <section class="mapping" aria-label="Large-scene feedforward point-cloud mapping">
+        <div class="mapping-head">
+          <div><span class="recon-kicker">Feedforward streaming · LiDAR-aligned</span><h3>Large-scene point-cloud mapping</h3></div>
+          <p>A feedforward streaming pipeline builds large-scene point clouds online, with metric scale aligned to LiDAR.</p>
+        </div>
+        <div class="mapping-showcase">
+          <div class="mapping-stage">
+            <video id="mapping-video" muted loop playsinline controls preload="metadata" poster="assets/mapping/50861406.jpg" controlslist="nodownload noplaybackrate noremoteplayback" disablepictureinpicture aria-label="Point-cloud mapping"></video>
+            <span class="mapping-id" id="mapping-label">Case 01</span>
+          </div>
+          <div class="mapping-list" id="mapping-list" role="group" aria-label="Choose a mapping case"></div>
+        </div>
+        <p class="rec-note">Five recorded drives mapped online. Select a case below to inspect the streaming point cloud, surrounding camera views and mapping progress.</p>
+      </section>
+    </div>
+
+    <div class="gallery" data-reveal style="--d:100ms">
+      <section class="recon" aria-label="Seven-camera reconstruction comparison">
+        <div class="recon-head">
+          <div class="recon-title"><span class="recon-kicker">LeapRec × LeapFM</span><h3>Seven-camera reconstruction</h3></div>
+          <div class="recon-controls">
+            <button type="button" class="rec-all" aria-pressed="true">Seven-view overview</button>
+            <label>Scene <select id="rec-scene"><option value="38910535">Scene 1</option><option value="56170259">Scene 2</option></select></label>
+          </div>
+        </div>
+        <div class="rec-layout">
+          <div class="rec-view">
+            <div class="rec-wall"></div>
+            <div class="rec-stage" hidden>
+              <canvas id="rec-frame"></canvas><span class="rec-left">LeapRec</span><span class="rec-right">LeapFM</span>
+              <span class="rec-rule" aria-hidden="true"><b>↔</b></span>
+              <input type="range" id="rec-split" min="0" max="100" value="50" aria-label="Drag to compare LeapRec and LeapFM">
+            </div>
+            <div class="rec-transport"><button id="rec-play" type="button">Play</button><input type="range" id="rec-time" min="0" max="0" step="0.1" value="0" aria-label="Playback position"><output id="rec-clock">0.0 s</output></div>
+          </div>
+          <div class="rec-cams" role="group" aria-label="Camera views"></div>
+        </div>
+        <p class="rec-note">The overview plays seven synchronized LeapFM views. Select a camera to enlarge it and drag the divider to compare LeapRec with LeapFM.</p>
+      </section>
+    </div>
+  </div>
+</section>
+<section id="weather" class="showcase section" aria-labelledby="weather-title">
+  <div class="wrap">
+    <div class="chapter" data-reveal>
+      <div><span class="eyebrow">02 · Weather control</span><h2 id="weather-title">One scene, every weather</h2></div>
+      <p>Each row is a recorded driving case; each column applies a different weather condition. All clips play together for direct comparison.</p>
+    </div>
+    <div class="gallery" data-reveal style="--d:100ms">
+      <section class="weather" aria-label="Weather comparison grid">
+        <div class="weather-head">
+          <div>
+            <span class="weather-kicker">LeapFM · Controllable weather</span>
+            <h3>12 cases × 5 weather conditions</h3>
+          </div>
+          <p>Original, sunny, rain, fog and snow are generated for the same recorded scene, camera route and timing.</p>
+        </div>
+        <div class="weather-scroll" id="weather-grid" role="region" aria-label="Cases by weather condition" tabindex="0"></div>
+      </section>
+    </div>
+  </div>
+</section>
+<section id="simulation" aria-labelledby="sim-heading">
+  <div class="sim-hero">
+    <div class="wrap sim-grid">
+      <div data-reveal>
+        <span class="eyebrow">03 · LeapSim</span>
+        <h2 id="sim-heading">Closed-loop driving</h2>
+        <p>The driving policy chooses acceleration and steering from camera observations. LeapSim advances the vehicle and traffic state. LeapRec and LeapFM produce seven updated views for the next decision.</p>
+      </div>
+      <figure data-reveal style="--d:120ms">
+        <figcaption>Simulation loop</figcaption>
+        <svg class="sim-flow" viewBox="0 0 540 310" role="img" aria-labelledby="flowname">
+<title id="flowname">Driving policy actions update LeapSim. LeapRec renders references for LeapFM, which returns observations to the policy.</title>
+<defs>
+<linearGradient id="simNodeFill" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#18342a"/><stop offset="1" stop-color="#0a1713"/></linearGradient>
+<radialGradient id="simCoreFill" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="#214838"/><stop offset="1" stop-color="#0a1814"/></radialGradient>
+<marker id="simTipLime" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#c4f36b"/></marker>
+<marker id="simTipCyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#7be0d6"/></marker>
+</defs>
+<circle class="flow-halo" cx="270" cy="155" r="126"/>
+<g class="flow-edges">
+<path data-route="action" data-target="sim" d="M200 86 H334" fill="none" stroke="#c4f36b" stroke-width="2.4" stroke-linecap="round" marker-end="url(#simTipLime)"/>
+<path data-route="newpose" data-target="rec" d="M430 126 V180" fill="none" stroke="#7be0d6" stroke-width="2.4" stroke-linecap="round" marker-end="url(#simTipCyan)"/>
+<path data-route="reference" data-target="fm" d="M340 224 H206" fill="none" stroke="#c4f36b" stroke-width="2.4" stroke-linecap="round" marker-end="url(#simTipLime)"/>
+<path data-route="observation" data-target="policy" d="M110 184 V130" fill="none" stroke="#7be0d6" stroke-width="2.4" stroke-linecap="round" marker-end="url(#simTipCyan)"/>
+</g>
+<g class="flow-core">
+<circle cx="270" cy="155" r="26" fill="url(#simCoreFill)" stroke="rgba(196,243,107,.35)" stroke-width="1.2"/>
+<circle class="core-dash" cx="270" cy="155" r="32"/>
+<text class="core-main" x="270" y="153">10 Hz</text>
+<text class="core-sub" x="270" y="168">LOOP</text>
+</g>
+<g class="flow-tags">
+<g class="flow-tag" data-route="action"><rect class="tag-bg" x="238" y="58" width="64" height="23" rx="11.5"/><rect class="tag-ring" x="238" y="58" width="64" height="23" rx="11.5"/><text x="270" y="74">Action</text></g><g class="flow-tag" data-route="newpose"><rect class="tag-bg" x="394" y="143" width="72" height="23" rx="11.5"/><rect class="tag-ring" x="394" y="143" width="72" height="23" rx="11.5"/><text x="430" y="159">New pose</text></g><g class="flow-tag" data-route="reference"><rect class="tag-bg" x="231" y="229" width="78" height="23" rx="11.5"/><rect class="tag-ring" x="231" y="229" width="78" height="23" rx="11.5"/><text x="270" y="245">Reference</text></g><g class="flow-tag" data-route="observation"><rect class="tag-bg" x="67" y="143" width="86" height="23" rx="11.5"/><rect class="tag-ring" x="67" y="143" width="86" height="23" rx="11.5"/><text x="110" y="159">Observation</text></g>
+</g>
+<g class="flow-node" data-node="policy">
+<rect class="node-body" x="20" y="48" width="180" height="78" rx="18"/>
+<rect class="node-ring" x="20" y="48" width="180" height="78" rx="18" stroke="#7be0d6"/>
+<rect class="node-badge" x="36" y="68" width="38" height="38" rx="12"/>
+<g class="node-icon" transform="translate(55 87)"><circle r="8.5"/><circle r="2" fill="currentColor" stroke="none"/><path d="M-8.2 -1.5h16.4M0 2v6.5"/></g>
+<text class="node-title" x="86" y="80">E2E policy</text>
+<text class="node-sub" x="86" y="102">Obs → action</text>
+</g><g class="flow-node" data-node="sim">
+<rect class="node-body" x="340" y="48" width="180" height="78" rx="18"/>
+<rect class="node-ring" x="340" y="48" width="180" height="78" rx="18" stroke="#c4f36b"/>
+<rect class="node-badge" x="356" y="68" width="38" height="38" rx="12"/>
+<g class="node-icon" transform="translate(375 87)"><circle r="8.5"/><path d="M-2.5 -4.5 4 0-2.5 4.5Z" fill="currentColor" stroke="none"/></g>
+<text class="node-title" x="406" y="80">LeapSim</text>
+<text class="node-sub" x="406" y="102">Advance state</text>
+</g><g class="flow-node" data-node="rec">
+<rect class="node-body" x="340" y="184" width="180" height="78" rx="18"/>
+<rect class="node-ring" x="340" y="184" width="180" height="78" rx="18" stroke="#7be0d6"/>
+<rect class="node-badge" x="356" y="204" width="38" height="38" rx="12"/>
+<g class="node-icon" transform="translate(375 223)"><path d="M0 -9 8 -4.5v9L0 9-8 4.5v-9Z"/><path d="M-8 -4.5 0 0 8 -4.5M0 0v9"/></g>
+<text class="node-title" x="406" y="216">LeapRec</text>
+<text class="node-sub" x="406" y="238">Render references</text>
+</g><g class="flow-node" data-node="fm">
+<rect class="node-body" x="20" y="184" width="180" height="78" rx="18"/>
+<rect class="node-ring" x="20" y="184" width="180" height="78" rx="18" stroke="#c4f36b"/>
+<rect class="node-badge" x="36" y="204" width="38" height="38" rx="12"/>
+<g class="node-icon" transform="translate(55 223)"><circle r="8.6" stroke-dasharray="1.8 2.2"/><circle r="1.7" fill="currentColor" stroke="none"/><g fill="currentColor" stroke="none"><circle cx="0" cy="-5.2" r="1.35"/><circle cx="4.5" cy="-2.6" r="1.35"/><circle cx="4.5" cy="2.6" r="1.35"/><circle cx="0" cy="5.2" r="1.35"/><circle cx="-4.5" cy="2.6" r="1.35"/><circle cx="-4.5" cy="-2.6" r="1.35"/></g></g>
+<text class="node-title" x="86" y="216">LeapFM</text>
+<text class="node-sub" x="86" y="238">Generate 7 views</text>
+</g>
+</svg>
+        <button type="button" class="sim-replay">Trace one simulation step</button>
+      </figure>
+    </div>
+  </div>
+  <div class="wrap section">
+    <article id="scene-edit" class="scene-edit" data-reveal aria-labelledby="scene-edit-title">
+      <header class="se-head">
+        <div class="se-heading">
+          <span class="se-kicker">LeapSim · Scene editing</span>
+          <h3 id="scene-edit-title">Scene-edit closed loop</h3>
+          <p>Edit scene elements on a recorded road, then let the policy drive through the edited scene in closed loop while BEV state and multi-view observations update together.</p>
+        </div>
+        <div class="se-status" aria-hidden="true">
+          <span class="se-sync"><i></i>10 Hz · BEV + 7V</span>
+          <span class="se-case-count"><b id="se-case-index">01</b><span>/ 04</span></span>
+        </div>
+      </header>
+      <div class="se-tabs" role="group" aria-label="Choose a scene">
+        <button type="button" data-scene-case="42618896" aria-pressed="true"><i>01</i><span>Scene 1</span><small>9.0 s · 90 f</small></button>
+        <button type="button" data-scene-case="57807588" aria-pressed="false"><i>02</i><span>Scene 2</span><small>15.0 s · 150 f</small></button>
+        <button type="button" data-scene-case="57865459" aria-pressed="false"><i>03</i><span>Scene 3</span><small>15.0 s · 150 f</small></button>
+        <button type="button" data-scene-case="58738407" aria-pressed="false"><i>04</i><span>Scene 4</span><small>9.0 s · 90 f</small></button>
+      </div>
+      <div class="se-layout">
+        <div class="se-lower">
+          <div class="se-main">
+            <div class="se-views">
+              <figure class="se-view se-view-origin">
+                <div class="se-view-stage">
+                  <video id="se-video-origin" muted playsinline loop preload="metadata" aria-label="Source observation"></video>
+                  <span class="se-view-badge se-view-badge-origin">Origin</span>
+                </div>
+              </figure>
+              <figure class="se-view se-view-loopsim" id="se-view-loopsim">
+                <div class="se-view-stage">
+                  <video id="se-video-loopsim" muted playsinline loop preload="metadata" aria-label="Closed-loop simulation"></video>
+                  <span class="se-view-badge se-view-badge-loop">Closed-loop</span>
+                  <div class="se-view-unavailable" hidden>
+                    <b>Origin observation only</b>
+                    <span>The rear view has no closed-loop simulation</span>
+                  </div>
+                </div>
+              </figure>
+            </div>
+            <div class="se-views-meta">
+              <span id="se-camera-label">Front wide · FrontWide</span>
+              <span id="se-timecode">00.0 / 09.0 s</span>
+            </div>
+            <div class="se-transport">
+              <button type="button" id="se-play">Pause</button>
+              <input type="range" id="se-time" min="0" max="9" step="0.05" value="0" aria-label="Playback position">
+              <output id="se-clock">0.0 s</output>
+            </div>
+            <div class="se-cams" role="group" aria-label="Camera views"></div>
+            <p class="se-note">Compare the source observation and closed-loop simulation side by side. Select a camera to switch views; BEV and views stay synchronized.</p>
+          </div>
+          <aside class="se-side">
+            <figure class="se-bev">
+              <figcaption><span>BEV · Scene &amp; trajectory</span><i aria-hidden="true"></i></figcaption>
+              <div class="se-bev-stage">
+                <video id="se-video-bev" muted playsinline loop preload="metadata" aria-label="BEV scene and trajectories"></video>
+                <span class="se-scan" aria-hidden="true"></span>
+                <span class="se-focus-frame" aria-hidden="true"></span>
+                <span class="se-bev-label" id="se-bev-case">Scene 1</span>
+              </div>
+              <div class="se-legend">
+                <span><i class="ego"></i>Ego</span>
+                <span><i class="hist"></i>History</span>
+                <span><i class="actor"></i>Scene actors</span>
+              </div>
+            </figure>
+          </aside>
+        </div>
+        <div class="se-loop" aria-hidden="true">
+          <span>Edit scene</span><i></i><span>BEV state</span><i></i><span>Multi-view</span><i></i><span>Policy loop</span>
+          <b></b>
+        </div>
+      </div>
+    </article>
+    <div class="sim-cards">
+      <article id="signals" class="signal-study" data-reveal>
+        <div class="signal-head"><h3>Closed-loop traffic signal comparisons</h3></div>
+        <div class="signal-tabs" role="group" aria-label="Original-version behavior"><button type="button" data-signal-case="early-start" aria-pressed="true">Early start on red</button><button type="button" data-signal-case="turning-zone" aria-pressed="false">Red-light crossing in the turning area</button><button type="button" data-signal-case="vehicle-roll" aria-pressed="false">Rolling while waiting</button><button type="button" data-signal-case="red-crossing" aria-pressed="false">Red-light crossing at the junction</button></div>
+        <div class="signal-layout">
+          <section class="signal-bev" aria-label="Synchronized bird’s-eye view">
+            <figure class="bev-view">
+              <figcaption>Shared BEV · original vs closed-loop</figcaption>
+              <div class="bev-canvas"><canvas width="800" height="1600" aria-label="Shared junction, signal phase and ego motion of both versions"></canvas></div>
+              <div class="bev-readout">
+                <span><b>Original</b><em data-bev-status="0"></em></span>
+                <span><b>Closed-loop</b><em data-bev-status="1"></em></span>
+                <span class="bev-time" data-bev-time></span>
+              </div>
+              <output></output>
+            </figure>
+          </section>
+          <div class="signal-pair">
+            <figure class="signal-video">
+              <figcaption>Original version</figcaption>
+              <div class="signal-stage"><video id="signal-film-origin" controls controlslist="nodownload noplaybackrate noremoteplayback" disablepictureinpicture muted loop playsinline preload="none" src="assets/signals/early-start/origin.mp4" poster="assets/signals/early-start/origin.jpg" aria-label="Original version · closed-loop traffic signal comparison"></video><i class="signal-focus" aria-hidden="true"></i></div>
+            </figure>
+            <figure class="signal-video">
+              <figcaption>Closed-loop version</figcaption>
+              <div class="signal-stage"><video id="signal-film-loopsim" controls controlslist="nodownload noplaybackrate noremoteplayback" disablepictureinpicture muted loop playsinline preload="none" src="assets/signals/early-start/loopsim.mp4" poster="assets/signals/early-start/loopsim.jpg" aria-label="Closed-loop version · closed-loop traffic signal comparison"></video><i class="signal-focus" aria-hidden="true"></i></div>
+            </figure>
+          </div>
+        </div>
+        <p class="signal-caption" aria-live="polite"></p>
+        <p class="bev-note">Both versions share one junction, signal phase and surrounding traffic flow; the overhead view overlays their ego vehicles and shows relative progress without metric calibration. Signal lights and countdowns come from each version’s matching narrow-camera frame, and ego motion is estimated from background scale changes, each side calibrated to its own clip.</p>
+      </article>
+    </div>
+  </div>
+</section>
+<section id="overview" class="wrap section">
+  <div class="system-summary">
+    <div class="chapter" data-reveal>
+      <div><span class="eyebrow">04 · Method</span><h2>System and method</h2></div>
+      <p>A recording captures one path. Move sideways and previously hidden road surfaces come into view. LeapRec supplies geometric evidence at the new pose, LeapFM synthesizes camera observations, and LeapSim ties each update to the action the policy actually takes.</p>
+    </div>
+    <figure class="plate wide" data-reveal style="--d:120ms"><button class="zoom" data-figure="system"><img src="assets/system.jpg" alt="Action and observation in LeapWorld: the executed action updates the LeapSim state, LeapRec renders the new camera poses and LeapFM generates the next views" loading="lazy"><span>Enlarge diagram</span></button><figcaption>Figure 1 · Action and observation in LeapWorld. The executed action determines the next camera poses; LeapRec renders the scene at those poses and LeapFM generates the next observation from the renderings and updated layout. Only frames consistent with the executed action enter the policy history.</figcaption></figure>
+  </div>
+  <div id="method" class="method-tabs" role="group" aria-label="Technical modules"><button data-module="rec" aria-pressed="true">LeapRec <small>Reconstruction</small></button><button data-module="fm" aria-pressed="false">LeapFM <small>Generation</small></button><button data-module="sim" aria-pressed="false">LeapSim <small>Simulation</small></button></div>
+  <div id="atlas"></div>
+</section>
+<section id="data" class="data-band">
+  <div class="wrap section">
+    <div class="chapter" data-reveal>
+      <div><span class="eyebrow">05 · Data</span><h2>Three sources of supervision</h2></div>
+      <p>Fleet recordings capture real driving appearance. CARLA on Unreal Engine 5 supplies geometry, dense labels and alternative behaviors. Single-view game footage supports feedforward geometry learning.</p>
+    </div>
+    <small data-reveal>Dataset counts · Technical report</small>
+    <div class="numbers">
+      <div><strong><span class="num" data-count="1.80" data-decimals="2">1.80</span><span class="unit">M</span></strong><p>Source clips across three collections</p></div>
+      <div><strong><span class="num" data-count="1.555" data-decimals="3">1.555</span><span class="unit">M</span></strong><p>Clips retained after quality checks</p></div>
+      <div><strong><span class="num" data-count="1.40" data-decimals="2">1.40</span><span class="unit">M</span></strong><p>Training clips · about 11,660 hours</p></div>
+    </div>
+    <details><summary>Dataset splits and sampling</summary><p>LeapData contributes about one million 30 s fleet clips from seven cameras, four facing forward and three facing backward. CARLA-UE5 adds 750,000 simulated clips with dense depth, semantic and instance labels, tracked 3D boxes, vector maps, signal states and ego poses; 50,000 single-view clips from game footage train the feedforward geometry model. Every clip covers 30 s at 10 Hz. Training, validation and test sets use a 90/5/5 split by parent scene, and each scene's trajectory branches, reconstructions and weather variants stay in the same split. Stages 1–2 draw 85% of samples from LeapData and 15% from CARLA; stage 3, multi-condition post-training and few-step distillation use LeapData only. Before oversampling, routine driving accounts for 85% of training clips and collisions for 0.5%; rare weather, nighttime driving and infrequent interactions are sampled 3–5 times as often as routine examples.</p><button class="textlink" data-figure="data">View data pipeline</button></details>
+  </div>
+</section>
+<section class="section wrap" id="evaluation">
+  <div class="chapter" data-reveal>
+    <div><span class="eyebrow">06 · Evaluation</span><h2 id="eval-title">Evaluation and results</h2></div>
+    <p>LeapRec is compared with recorded images and LiDAR depth, LeapFM with the requested weather and the original video, and LeapSim with vehicle odometry over the first 8 s of closed-loop driving.</p>
+  </div>
+  <div class="result-cards" data-reveal>
+    <article><strong>27.8<small> dB</small></strong><h3>LeapRec mean PSNR</h3><p>vs 21.95 dB for OmniRe · SSIM 0.83 · LPIPS 0.27</p></article>
+    <article><strong>+0.47<small> dB</small></strong><h3>Original-view references</h3><p>LeapFM PSNR gain at 50k training steps · SSIM +0.0094</p></article>
+    <article><strong>95.7–100<small>%</small></strong><h3>CLIP top-1 weather match</h3><p>Every sunny, fog and snow frame · 95.7% of rain-edited frames</p></article>
+    <article><strong>1.88<small> m</small></strong><h3>LeapSim mean ADE</h3><p>First 8 s · FDE 4.73 m · TRR@2 m 74.1%</p></article>
+  </div>
+  <div class="result-grid">
+    <article class="result-card" data-reveal>
+      <header><span>6.1</span><h3>Reconstruction quality and depth</h3></header>
+      <div class="table-scroll"><table class="eval-table result-table">
+        <thead><tr><th scope="col">Reconstruction</th><th scope="col">PSNR (dB) ↑</th><th scope="col">SSIM ↑</th><th scope="col">LPIPS ↓</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">OmniRe</th><td>21.95</td><td>0.62</td><td>0.60</td></tr>
+          <tr><th scope="row">LeapRec (scene mean)</th><td><b>27.8</b></td><td><b>0.83</b></td><td><b>0.27</b></td></tr>
+        </tbody>
+      </table></div>
+      <p class="result-note">Both methods are evaluated on the same recorded scenes; each scene has equal weight in the mean.</p>
+      <div class="table-scroll"><table class="eval-table result-table">
+        <thead><tr><th scope="col">Depth AbsRel ↓</th><th scope="col">Single-frame</th><th scope="col">Streaming</th><th scope="col">Reduction</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">0–10 m</th><td>0.0095</td><td>0.0088</td><td>7.4%</td></tr>
+          <tr><th scope="row">10–50 m</th><td>0.0492</td><td>0.0488</td><td>0.8%</td></tr>
+          <tr><th scope="row">50–100 m</th><td>0.0932</td><td>0.0908</td><td>2.6%</td></tr>
+          <tr><th scope="row">Overall</th><td>0.0356</td><td>0.0350</td><td>1.7%</td></tr>
+        </tbody>
+      </table></div>
+      <p class="result-note">Each distance bin defines its own valid depth observations. Overall is computed over the full range, separately from the three bin means.</p>
+    </article>
+    <article class="result-card" data-reveal style="--d:80ms">
+      <header><span>6.2</span><h3>Reference frames and weather control</h3></header>
+      <p>At 50k training steps, adding original-view reference frames raises LeapFM PSNR by 0.47 dB and SSIM by 0.0094 over the base model trained without them.</p>
+      <div class="table-scroll"><table class="eval-table result-table">
+        <thead><tr><th scope="col">Weather</th><th scope="col">CLIP top-1 (%) ↑</th><th scope="col">CLIP sim. ↑</th><th scope="col">Content sim. ↑</th><th scope="col">Temporal sim. ↑</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Original</th><td>—</td><td>—</td><td>1.000</td><td>0.989</td></tr>
+          <tr><th scope="row">Sunny</th><td>100.0</td><td>0.223</td><td>0.859</td><td>0.989</td></tr>
+          <tr><th scope="row">Rain</th><td>95.7</td><td>0.249</td><td>0.836</td><td>0.986</td></tr>
+          <tr><th scope="row">Fog</th><td>100.0</td><td>0.286</td><td>0.678</td><td>0.987</td></tr>
+          <tr><th scope="row">Snow</th><td>100.0</td><td>0.263</td><td>0.709</td><td>0.986</td></tr>
+        </tbody>
+      </table></div>
+      <p class="result-note">Each clip is edited with the same source, trajectory, layout and sampling seed. CLIP ViT-B/32 ranks the four weather prompts; content and temporal similarity use DINO ViT-B/16 features. Fog has the highest image–text similarity and the lowest DINO similarity to the recording.</p>
+    </article>
+    <article class="result-card result-card-wide" data-reveal>
+      <header><span>6.3</span><h3>Closed-loop trajectory consistency</h3></header>
+      <p>Each run starts from the recorded vehicle state; LeapSim localization is compared with vehicle odometry at 0.1 s intervals over the first 8 s. Initial positions differ by at most 0.15 m after alignment.</p>
+      <div class="result-split">
+        <div class="table-scroll"><table class="eval-table result-table compact">
+          <thead><tr><th scope="col">Metric</th><th scope="col">Mean</th><th scope="col">Median</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">ADE (m) ↓</th><td><b>1.88</b></td><td>1.22</td></tr>
+            <tr><th scope="row">FDE (m) ↓</th><td>4.73</td><td>4.17</td></tr>
+            <tr><th scope="row">Lateral error (m) ↓</th><td>0.52</td><td>0.26</td></tr>
+            <tr><th scope="row">Along-track error (m) ↓</th><td>1.56</td><td>1.18</td></tr>
+            <tr><th scope="row">Speed MAE (km/h) ↓</th><td>2.71</td><td>2.71</td></tr>
+            <tr><th scope="row">Heading MAE (°) ↓</th><td>0.73</td><td>0.63</td></tr>
+            <tr><th scope="row">TRR@1 m (%) ↑</th><td>57.7</td><td>—</td></tr>
+            <tr><th scope="row">TRR@2 m (%) ↑</th><td>74.1</td><td>—</td></tr>
+            <tr><th scope="row">TRR@5 m (%) ↑</th><td>84.8</td><td>—</td></tr>
+          </tbody>
+        </table></div>
+        <div class="table-scroll"><table class="eval-table result-table compact">
+          <thead><tr><th scope="col">Horizon</th><th scope="col">TRR@1 m</th><th scope="col">TRR@2 m</th><th scope="col">TRR@5 m</th><th scope="col">ADE</th><th scope="col">FDE</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">4 s</th><td>85.6%</td><td>93.2%</td><td>100.0%</td><td>0.57 m</td><td>1.36 m</td></tr>
+            <tr><th scope="row">6 s</th><td>70.5%</td><td>82.1%</td><td>94.1%</td><td>1.17 m</td><td>3.33 m</td></tr>
+            <tr><th scope="row">8 s</th><td>57.7%</td><td>74.1%</td><td>84.8%</td><td>1.88 m</td><td>4.73 m</td></tr>
+            <tr><th scope="row">10 s</th><td>42.6%</td><td>60.7%</td><td>75.5%</td><td>2.83 m</td><td>6.66 m</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+      <figure class="result-figure">
+        <img src="assets/results-controls.jpg" alt="Speed, steering angle and longitudinal acceleration over the first 8 s of one closed-loop run, recorded versus LeapSim" loading="lazy">
+        <figcaption>Control profiles for one closed-loop run. Solid curves show the recording and dashed curves show LeapSim over the first 8 s. The 10 s estimates include only runs that lasted at least 10 s.</figcaption>
+      </figure>
+      <p class="result-note">TRR@δ is the share of samples whose displacement error is within δ metres. The 4, 6 and 8 s windows cover the same runs.</p>
+    </article>
+  </div>
+  <details class="eval-more" data-reveal><summary>Metrics and protocol</summary>
+    <div class="protocol">
+      <details open><summary>Reconstruction quality and depth error</summary><p>Renderings are compared with recorded images using PSNR, SSIM and LPIPS; each scene has equal weight in the mean for each metric. Depth error is mean absolute relative error (AbsRel) against valid depth observations, in separate distance bins and over the full range. The streaming depth model uses an 11-frame window centered on the target frame, five frames on either side (0.5 s lookahead at 10 Hz).</p></details>
+      <details><summary>Reference frames and weather edits</summary><p>At 50k training steps, frames for the reference-frame comparison are sampled randomly per clip and padded to 768 × 1280. For weather, each clip is edited to sunny, rainy, foggy and snowy versions with the same source, trajectory, layout and sampling seed. CLIP ViT-B/32 ranks the four weather prompts per frame; CLIP similarity compares image and prompt embeddings; content and temporal similarity use DINO ViT-B/16 features against the recorded counterpart and adjacent edited frames.</p></details>
+      <details><summary>Closed-loop trajectory consistency</summary><p>Trajectories are aligned at the recorded starting position and heading and compared at 0.1 s intervals. The displacement error is the distance between simulated and recorded ego positions; ADE is its mean and FDE its final value. Speed is derived from positions by central differences and heading errors are wrapped to their shortest signed equivalent. Lateral error projects the simulated position onto the recorded path; along-track error compares the arc length travelled at the same time. TRR@δ is the fraction of samples within δ metres.</p></details>
+    </div>
+  </details>
+  <aside class="limit" data-reveal><b>Limitations</b><p>A surface hidden throughout the original drive has no direct visual reference, so a generated side view may place a curb at the wrong depth. Reflections and moving objects can make the support mask unreliable. After an edit, earlier frames may still show a vehicle in its previous position or a traffic light in its previous phase; such conflicts can persist as generated frames enter the observation history.</p></aside>
+</section>
+<section id="outlook" class="outlook" aria-labelledby="outlook-title">
+  <div class="wrap section">
+    <div class="outlook-heading" data-reveal>
+      <div class="outlook-date">Expected in the first half of 2027</div>
+      <h2 id="outlook-title">LeapWorld <em>2.0</em></h2>
+    </div>
+    <p class="outlook-intro" data-reveal>LeapWorld 2.0 will introduce a new end-to-end generative architecture for interactive simulation of autonomous driving scenarios. After each driving action, the world model generates the next observation so the policy can respond to the consequences of its own decisions.</p>
+    <h3 data-reveal>Reinforcement learning for end-to-end driving</h3>
+    <div class="training-diagram" data-mode="drive" data-reveal>
+      <svg class="loop-flow" viewBox="0 0 560 404" role="img" aria-labelledby="loop-title loop-description">
+<title id="loop-title">Driving and policy training loops</title>
+<desc id="loop-description">The policy sends actions and receives new observations. Trajectories and rewards feed a policy update.</desc>
+<defs>
+<linearGradient id="lwNodeFill" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#18342a"/><stop offset="1" stop-color="#0a1713"/></linearGradient>
+<marker id="lwTipLime" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#c4f36b"/></marker>
+<marker id="lwTipCyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#7be0d6"/></marker>
+</defs>
+<circle class="flow-halo" cx="280" cy="210" r="178"/>
+<g class="loop-edges">
+<path data-layer="drive" data-route="action" data-target="world" d="M122 100 C122 18 438 18 438 96" fill="none" stroke="#c4f36b" stroke-width="2.5" stroke-linecap="round" marker-end="url(#lwTipLime)"/>
+<path data-layer="drive" data-route="observation" data-target="policy" d="M340 166 C312 236 248 236 224 166" fill="none" stroke="#c4f36b" stroke-width="2.5" stroke-linecap="round" marker-end="url(#lwTipLime)"/>
+<path data-layer="train" data-route="rollout" data-target="rl" d="M438 186 V306 Q438 336 408 336 H384" fill="none" stroke="#7be0d6" stroke-width="2.5" stroke-linecap="round" marker-end="url(#lwTipCyan)"/>
+<path data-layer="train" data-route="update" data-target="policy" d="M182 336 H126 Q92 336 92 304 V192" fill="none" stroke="#7be0d6" stroke-width="2.5" stroke-linecap="round" marker-end="url(#lwTipCyan)"/>
+</g>
+<g class="flow-tags">
+<g class="flow-tag" data-layer="drive" data-route="action"><rect class="tag-bg" x="240" y="58" width="80" height="23" rx="11.5"/><rect class="tag-ring" x="240" y="58" width="80" height="23" rx="11.5"/><text x="280" y="44">Action</text></g><g class="flow-tag" data-layer="drive" data-route="observation"><rect class="tag-bg" x="226" y="207" width="108" height="23" rx="11.5"/><rect class="tag-ring" x="226" y="207" width="108" height="23" rx="11.5"/><text x="280" y="223">Next observation</text></g><g class="flow-tag" data-layer="train" data-route="rollout"><rect class="tag-bg" x="378" y="249" width="120" height="23" rx="11.5"/><rect class="tag-ring" x="378" y="249" width="120" height="23" rx="11.5"/><text x="438" y="265">Rollouts + rewards</text></g><g class="flow-tag" data-layer="train" data-route="update"><rect class="tag-bg" x="48" y="249" width="88" height="23" rx="11.5"/><rect class="tag-ring" x="48" y="249" width="88" height="23" rx="11.5"/><text x="92" y="265">New weights</text></g>
+</g>
+<g class="flow-node" data-node="policy" data-participate="drive train">
+<rect class="node-body" x="24" y="100" width="196" height="86" rx="19"/>
+<rect class="node-ring" x="24" y="100" width="196" height="86" rx="19"/>
+<rect class="node-badge" x="40" y="124" width="38" height="38" rx="12"/>
+<text class="node-badge-text" x="59" y="148">πθ</text>
+<text class="node-title" x="90" y="134">Driving policy</text>
+<text class="node-sub" x="90" y="156">Obs → action</text>
+</g><g class="flow-node" data-node="world" data-participate="drive train">
+<rect class="node-body" x="340" y="100" width="196" height="86" rx="19"/>
+<rect class="node-ring" x="340" y="100" width="196" height="86" rx="19"/>
+<rect class="node-badge" x="356" y="124" width="38" height="38" rx="12"/>
+<text class="node-badge-text" x="375" y="148">W</text>
+<text class="node-title" x="406" y="134">World model</text>
+<text class="node-sub" x="406" y="156">LeapWorld 2.0</text>
+</g><g class="flow-node" data-node="rl" data-participate="train">
+<rect class="node-body" x="182" y="292" width="196" height="86" rx="19"/>
+<rect class="node-ring" x="182" y="292" width="196" height="86" rx="19"/>
+<rect class="node-badge" x="198" y="316" width="38" height="38" rx="12"/>
+<text class="node-badge-text" x="217" y="340">RL</text>
+<text class="node-title" x="248" y="326">RL training</text>
+<text class="node-sub" x="248" y="348">Rollouts + rewards</text>
+</g>
+</svg>
+      <div class="loop-controls"><button type="button" data-mode="drive" aria-pressed="true">Driving step</button><button type="button" data-mode="train" aria-pressed="false">Policy update</button></div>
+      <div aria-live="polite"><p data-copy="drive">At each simulation step the policy acts on its observation. The world model generates the next observation and returns it to the policy.</p><p data-copy="train">Each rollout records actions, observations and rewards. Reinforcement learning uses these trajectories to update the driving policy for the next rollout.</p><p class="outlook-preview">We plan to show closed-loop drives side by side from the same initial scene, comparing actions, trajectories and rewards before and after reinforcement learning.</p></div>
+    </div>
+  </div>
+</section>
+<section id="release" class="release" aria-labelledby="release-title">
+  <div class="wrap release-inner" data-reveal>
+    <div><span class="eyebrow">Report</span><h2 id="release-title">Technical report</h2><p>LeapWorld 1.0: A World Model for Interactive Driving in Reconstructed Scenes. December 2026 · 32 pages, PDF.</p></div>
+    <a class="button" id="report-link" href="report/LeapWorld-1.0.pdf" target="_blank" rel="noopener">Read the technical report (PDF) <span aria-hidden="true">↓</span></a>
+  </div>
+</section>
 </main>
+<footer class="wrap footer">
+  <div class="brand"><img class="leapmotor-logo" src="assets/leapmotor-dark.png" width="720" height="128" alt="Leapmotor"></div>
+  <span>© 2026 Leap-WorldModel Team · LEAPMOTOR Inc.</span>
+  <a href="#top">Back to top ↑</a>
+</footer>
+<dialog id="figure-dialog"><div><b id="figure-title"></b><button type="button" id="dismiss">Close</button></div><img id="large-figure" alt=""></dialog>
+<script src="atlas.js"></script>
+<script src="training-loop.js?v=20261230c"></script>
 </body>
 </html>

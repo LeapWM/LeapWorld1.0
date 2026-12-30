@@ -2,17 +2,15 @@
   const hero = document.querySelector(".cover");
   const canvas = document.querySelector("#drive-film");
   const ctx = canvas.getContext("2d");
-  const threeCanvas = document.querySelector("#drive-film-3d");
   const video = document.querySelector("#drive-video");
   const control = document.querySelector("#film-play");
   const caption = document.querySelector("#film-caption");
-  const strip = document.querySelector(".film-strip");
-  const chapters = Array.from(document.querySelectorAll("[data-shot]"));
   const openButton = document.querySelector("#film-open");
   const fullDialog = document.querySelector("#film-dialog");
   const fullVideo = fullDialog?.querySelector("video");
   const closeButton = document.querySelector("#film-dialog-close");
   const config = window.leapworld.heroFilm;
+  // Still images drive the fallback animation if the hero video cannot play.
   const stills = ["hero", "cloud", "splats"].map(name => {
     const image = new Image();
     image.src = "assets/" + name + ".jpg";
@@ -21,7 +19,6 @@
   const motion = matchMedia("(prefers-reduced-motion: reduce)");
   let playing = true, visible = true, current = 0, last = 0, frame = 0;
   let useVideo = Boolean(config.src);
-  let hero3d = null;
   const duration = 14;
   const stageTimes = [0, 4.4, 9.4];
   const isZh = /^zh/i.test(document.documentElement.lang || "");
@@ -74,21 +71,14 @@
     ctx.restore();
   }
   function render() {
-    const t = useVideo ? video.currentTime : current;
-    const starts = useVideo && Array.isArray(config.starts) ? config.starts : stageTimes;
-    const shot = starts.reduce((n,s,i)=>t>=s ? i : n,0);
-    chapters.forEach((b,i)=>b.setAttribute("aria-pressed", String(i===shot)));
     control.textContent = translate(playing ? "暂停动画" : "播放动画");
-    const total = useVideo && Number.isFinite(video.duration) && video.duration > 0 ? video.duration : duration;
-    if (strip) strip.style.setProperty("--film-progress", Math.max(0, Math.min(1, t / total || 0)).toFixed(4));
-    if (!useVideo && caption) {
+    if (useVideo) return;
+    const t = current;
+    const starts = Array.isArray(config.starts) ? config.starts : stageTimes;
+    const shot = starts.reduce((n,s,i)=>t>=s ? i : n,0);
+    if (caption) {
       const text = stageCaptions[shot] || "";
       if (caption.textContent !== text) caption.textContent = text;
-    }
-    if (useVideo) return;
-    if (hero3d) {
-      hero3d.render(t, duration);
-      return;
     }
     if (!ctx) return;
     paintLayer(stills[0],t,1);
@@ -160,24 +150,7 @@
       if (resumeAfterDialog) { resumeAfterDialog = false; playing = true; sync(); }
     });
   }
-  chapters.forEach((button,i)=>button.onclick=()=>{
-    if(useVideo) video.currentTime=config.starts[i];
-    else current=[.4,4.8,9.8][i];
-    sync();
-  });
   stills.forEach(img=>img.addEventListener("load",render));
-  if (!useVideo && threeCanvas) {
-    import("./hero-three.js").then(async ({ createHeroScene }) => {
-      if (useVideo) return;
-      const api = await createHeroScene(threeCanvas, stills[0]);
-      if (useVideo) { api.dispose?.(); return; }
-      hero3d = api;
-      hero.classList.add("has-3d");
-      render();
-    }).catch(() => {
-      hero.classList.remove("has-3d");
-    });
-  }
   if(useVideo){
     hero.classList.add("has-video");
     video.hidden=false;

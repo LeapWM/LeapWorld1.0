@@ -1,57 +1,42 @@
 const translations = {
   "暂停动画": "Pause film",
-  "从驾驶记录重建场景": "Reconstructing a recorded street",
-  "计划展示同一段道路的原始观测、分组件高斯重建及新视角渲染。": "The planned sequence compares recorded observations, a component-wise Gaussian reconstruction and renders from new viewpoints.",
-  "关注道路几何、动态参与者与遮挡区域的细节。": "Inspect the road geometry, moving actors and newly visible surfaces.",
-  "在新位置查询同一个场景": "Query the same street from a new pose",
-  "分组件高斯重建流程": "Component-wise Gaussian reconstruction",
-  "标定相机、稀疏激光雷达和车辆位姿共同确定尺度。LeapRec 融合相邻帧深度，反投影得到静态点云，再在每个场景中拟合可编辑资产。": "Calibrated cameras, sparse LiDAR and vehicle poses establish metric scale. LeapRec fuses depth across neighboring frames, back-projects it into a static point cloud and fits editable assets for each scene.",
-  "分组件表示": "Scene components",
-  "分别处理背景、路面、天空、刚体、可变形参与者与阴影。": "Background, road, sky, rigid actors, deformable actors and shadows are represented separately.",
-  "逐场景拟合": "Per-scene fitting",
-  "先稳定静态结构，再拟合参与者，最后联合优化。": "Fit the static structure first, then the actors, before refining all components together.",
-  "目标视角输出": "Target-view references",
-  "在给定相机位姿和时刻渲染 RGB 与几何参考，供 LeapFM 使用。": "Render RGB and geometric references for LeapFM at a specified camera pose and time.",
-  "让七个镜头共享场景变化": "Keep seven cameras in agreement",
-  "LeapFM 多视角训练与双条件通路": "Multi-view training and the two conditioning pathways",
-  "在 Wan2.1-5B 视频扩散骨干上，极线注意力在相邻视角之间交换特征，相机射线编码提供几何条件。模型支持文本生成、图像引导和历史视频续写。": "LeapFM builds on Wan2.1-5B. Epipolar attention exchanges information across camera views, while encoded viewing rays supply geometry. It supports text-to-video, image-guided synthesis and continuation from a video history.",
-  "三阶段预训练": "Progressive pretraining",
-  "先以约 480p、13 帧学习跨视角对应，再用 81 帧学习续写，最后以约 720p、49 帧细化远处小目标。": "Learn cross-view correspondence on 13 frames at roughly 480p, extend continuation to 81 frames, then refine small details on 49-frame windows at roughly 720p.",
-  "外观与布局控制": "Appearance and layout",
-  "冻结骨干，引入视觉参考、有效掩码及六维天气条件；另一通路编码参与者框、地图和信号状态。": "A frozen backbone receives visual references, validity masks and six weather variables. A second pathway encodes actor boxes, maps and signal states.",
-  "少步生成": "Few-step sampling",
-  "通过分布匹配蒸馏训练四步采样学生模型，端到端响应还包含渲染、编码与解码。": "Distribution-matching distillation trains a four-step student. End-to-end latency also includes rendering, encoding and decoding.",
-  "让动作决定下一帧观测": "Let the action determine the next observation",
-  "LeapSim 闭环观测生成设计": "Closed-loop observation generation",
-  "闭环设计把策略、车辆动力学和生成器接到同一场景状态。策略提出加速度和转向，运动学自行车模型推进自车，更新后的相机位姿决定下一组参考。": "The simulation design connects the policy, vehicle dynamics and generator through one scene state. A kinematic bicycle model applies acceleration and steering. Updated camera poses determine the next visual references.",
-  "同步条件": "Synchronized conditions",
-  "同一时刻的车辆、信号灯、闸机和环境状态驱动七个视角与事件判定。": "Vehicle, signal, gate and environmental states at one timestamp govern all seven views and event checks.",
-  "因果历史": "Causal history",
-  "只有对应动作已执行的帧进入历史。策略改变指令时，基于旧指令的剩余帧被丢弃。": "Only frames corresponding to executed actions enter the history. A changed command discards unused frames generated for the previous command.",
-  "可重复分支": "Repeatable branches",
-  "保存状态、控制器计时、随机种子与已接受历史，从同一起点比较干预。完整策略闭环与事件同步仍需系统验证。": "Save state, controller timers, seeds and accepted history to compare interventions from the same starting point. Full policy integration and event synchronization still require system-level validation.",
-  "系统总览": "System architecture",
-  "数据构建与质量筛选": "Dataset construction and quality control",
-  "让天气条件可编辑": "Editing weather",
-  "展示同一场景下的多种天气变化，包括原始、晴天、雨天、雾天与雪天。": "Compare one scene across original, sunny, rainy, foggy and snowy conditions.",
-  "关注天气变化与道路几何、车辆位置之间的对应关系。": "Inspect how weather changes align with road geometry and vehicle positions.",
-  "让道路响应驾驶决策": "Driving decisions in the loop",
-  "计划展示交通信号或 ETC 闸机变化后，策略动作如何更新仿真状态与相机观测。": "The planned sequence follows the simulation state and camera observations after a signal or toll-gate intervention.",
-  "关注车辆动作、环境状态和相机画面在事件发生时的同步。": "Check the timing of vehicle motion, environmental changes and visible events.",
-  "闸机抬起时，车辆何时可以通过？": "When is there clearance to pass?",
-  "预留同一次 ETC 接近过程的对照片段，比较授权时刻变化后的闸杆、净空与停车位置。": "Matched approaches to a toll gate will compare gate motion, clearance and stopping position as authorization timing changes.",
-  "闸杆开始抬起与车辆获得足够净空是两个时刻。": "Compare the instant the arm starts rising with the instant the vehicle can clear it.",
-  "同一路口，改变信号相位": "One intersection, different signal phases",
-  "预留信号灯相位干预视频，对照各相机中的灯色、停止线位置与自车越线时刻。": "A planned phase intervention compares the visible signal in each camera, the stop line and the vehicle crossing time.",
-  "观察车辆越过停止线时，画面灯色与该车道的通行规则是否对应。": "At the crossing, compare the observed signal color with the rule governing that lane.",
-  "驾驶场景重建与渲染": "Driving scene reconstruction and rendering",
-  "真实采集 · 点云与高斯 · 驾驶视角": "Real capture · points and Gaussians · driving view",
-  "中文": "Chinese",
-  "阅读技术报告": "Read the report",
   "播放动画": "Play film",
   "视频暂不可用 · 单图模拟": "Video unavailable · Single-image simulation",
+  "真实采集 · 点云与高斯 · 驾驶视角": "Real capture · points and Gaussians · driving view",
   "放大技术图": "Enlarge diagram",
-  "技术报告示意图": "Report illustration"
+  "技术报告示意图": "Report illustration",
+  "动作与观测闭环": "Action and observation in LeapWorld",
+  "从源片段到训练样本": "From source clips to training samples",
+
+  "在新位置查询同一个场景": "Query the same street from a new pose",
+  "LeapRec 场景拟合与渲染": "LeapRec scene fitting and rendering",
+  "标定相机、稀疏激光雷达和车辆位姿共同确定尺度。LeapRec 融合相邻帧深度（前后各 5 帧，约需 0.5 s 前瞻），反投影得到静态点云，再为每个场景拟合六类可编辑组件。": "Calibrated cameras, sparse LiDAR and vehicle poses establish metric scale. LeapRec fuses depth across neighboring frames (five before and five after, about 0.5 s of lookahead), back-projects it into a static point cloud and fits six editable components for each scene.",
+  "分组件表示": "Scene components",
+  "背景、路面、刚体、可变形参与者、阴影与天穹六类组件分别建模。参与者与其阴影拥有独立位姿，移动目标时道路几何保持不变。": "Background, road, rigid actors, deformable actors, shadows and a sky cubemap are modeled separately. Actors and their shadows have their own poses, so moving an actor leaves the road geometry in place.",
+  "三阶段逐场景拟合": "Per-scene fitting in three stages",
+  "先优化背景与天穹（第 1–70 轮），再拟合路面、参与者与阴影（71–210 轮），最后联合细化（211–250 轮）；渲染分辨率依次为 1/8、1/4 与 1/2。": "Fit background and sky first (epochs 1–70), then road, actors and shadows (71–210), before joint refinement (211–250). Render resolution progresses from 1/8 to 1/4 and 1/2.",
+  "目标视角输出": "Target-view references",
+  "在给定相机位姿和时刻渲染 RGB 参考与支撑掩码，供 LeapFM 使用。": "Render an RGB reference and a support mask for LeapFM at a specified camera pose and time.",
+
+  "让七个镜头共享场景变化": "Keep seven cameras in agreement",
+  "LeapFM 训练：三阶段预训练与适配器后训练": "LeapFM training: three-stage pretraining and adapter post-training",
+  "LeapFM 以 Wan2.2-TI2V-5B 为视频扩散骨干，在 10 Hz 同步七路相机序列上训练。4D 旋转位置编码刻画 (t, h, w, v)，Plücker 射线经 FiLM 提供相机几何，门控极线注意力在各视角之间交换特征。": "LeapFM builds on the Wan2.2-TI2V-5B video diffusion backbone and trains on synchronized seven-camera sequences at 10 Hz. 4D rotary embeddings index (t, h, w, v), Plücker ray coordinates enter through FiLM, and a gated epipolar attention layer exchanges features across views.",
+  "三阶段预训练": "Progressive pretraining",
+  "由 13 帧 / 480p / 1.2 s 的跨视角对齐，到 81 帧 / 480p / 8.0 s 的视频续写，再到 49 帧 / 720p / 4.8 s 的细节细化。": "Pre-training moves from 13-frame cross-view alignment at 480p (1.2 s), to 81-frame video continuation at 480p (8.0 s), to 49-frame detail refinement at 720p (4.8 s).",
+  "外观与布局控制": "Appearance and layout control",
+  "冻结骨干，只训练适配器。外观通路接收渲染参考、支撑掩码与六维天气（云、雾、雨、雪、积水、积雪）；布局通路将 3D 框、地图与信号相位投影到各视角，并逐块参与注意力。控制可独立关闭。": "The backbone stays frozen and only adapters are trained. The appearance pathway takes the rendered reference, support mask and six weather variables (cloud, fog, rain, snow, puddle, snow cover). The layout pathway projects 3D boxes, maps and signal phases into each view and joins every transformer block's attention. Each control can be dropped independently.",
+  "少步生成": "Few-step sampling",
+  "分布匹配蒸馏训练四步采样学生模型；教师每段需 50 个采样步、100 次去噪调用，学生仅需 4 次，并保留参考、天气与布局条件。": "Distribution-matching distillation trains a four-step student. The teacher needs 50 sampling steps and 100 denoiser calls per segment; the student uses four calls while keeping the reference, weather and layout inputs.",
+
+  "让动作决定下一帧观测": "Let the action determine the next observation",
+  "LeapSim 闭环观测生成与重调度": "Closed-loop observation generation and rescheduling",
+  "LeapSim 把策略、车辆动力学与生成器接到同一个场景状态：策略给出加速度与转向，运动学自行车模型每 100 ms 推进自车，更新后的相机位姿决定下一组参考与布局。": "LeapSim connects the policy, vehicle dynamics and generator through one scene state. The policy supplies acceleration and steering, a kinematic bicycle model advances the ego vehicle every 100 ms, and the updated camera poses determine the next references and layout.",
+  "同步条件": "Synchronized conditions",
+  "同一时刻的自车、参与者、信号灯、闸机与环境状态驱动七路观测与事件判定，包括越线、净空与碰撞。": "Ego, actor, signal, gate and environmental states at one timestamp drive all seven views and the event checks for crossings, clearance and collisions.",
+  "因果历史": "Causal history",
+  "只有对应动作已执行的帧进入历史。策略改变指令时，未使用的预测帧被丢弃，并从改变时刻重新生成。": "Only frames corresponding to executed actions enter the history. When the policy changes its command, unused predicted frames are discarded and generation restarts from that moment.",
+  "三种重现方式": "Three ways to revisit a scene",
+  "回放（记录位姿与事件）、脚本干预（改变轨迹、目标或事件时序）与策略交互（执行动作决定下一位姿）共用同一重建场景。": "Replay with recorded poses and events, scripted interventions that change a trajectory, object or event schedule, and policy interaction in which the executed action determines the next pose all share the same reconstructed scene."
 };
 const translate = text => document.documentElement.lang === "en" ? (translations[text] ?? text) : text;
 
@@ -68,17 +53,13 @@ document.addEventListener("DOMContentLoaded", () => {
     target.searchParams.set("offset",Math.max(0,-box.top/box.height).toFixed(4));
     const moduleButton = document.querySelector('[data-module][aria-pressed="true"]');
     if (moduleButton) target.searchParams.set("module", moduleButton.dataset.module);
-    const demoButton = document.querySelector('[data-demo][aria-pressed="true"]');
-    if (demoButton) target.searchParams.set("demo", demoButton.dataset.demo);
     target.searchParams.set("open",panels.map(p=>p.open ? "1":"0").join(""));
     switcher.href=target;
   });
   const params=new URLSearchParams(location.search);
   if (!params.has("section")) return;
-  for(const name of ["module","demo"]) {
-    const button=[...document.querySelectorAll("[data-"+name+"]")].find(el=>el.dataset[name]===params.get(name));
-    button?.click();
-  }
+  const module=[...document.querySelectorAll("[data-module]")].find(el=>el.dataset.module===params.get("module"));
+  module?.click();
   panels.forEach((panel,i)=>{panel.open=params.get("open")?.[i]==="1";});
   const section=sections.find(el=>el.id===params.get("section"))||sections[0];
   const offset=Math.min(1,Math.max(0,Number(params.get("offset"))||0));
@@ -87,4 +68,3 @@ document.addEventListener("DOMContentLoaded", () => {
   }
   if(params.get("section")!=="intro" || offset>0) window.addEventListener("load",restore,{once:true});
 });
-

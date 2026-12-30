@@ -3,26 +3,51 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="LeapWorld 1.0 是面向交互式驾驶仿真的可控重建式世界模型，连接场景重建、多视角视频生成与闭环仿真。">
+<meta name="description" content="LeapWorld 1.0 在重建场景中实现交互式驾驶：LeapRec 重建真实道路，LeapFM 生成可控七路相机视频，LeapSim 将策略动作与下一步观测连成闭环。">
 <meta name="theme-color" content="#060d0b">
 <title>LeapWorld 1.0 · 可控重建式驾驶世界模型</title>
 <link rel="icon" href="assets/leapmotor-tab.ico" type="image/x-icon">
 <link rel="apple-touch-icon" href="assets/leapmotor-tab.png">
 <meta name="author" content="Leap-WorldModel Team, LEAPMOTOR Inc.">
+<link rel="canonical" href="https://leapwm.github.io/LeapWorld1.0/zh.html">
+<link rel="alternate" hreflang="en" href="https://leapwm.github.io/LeapWorld1.0/">
+<link rel="alternate" hreflang="zh-CN" href="https://leapwm.github.io/LeapWorld1.0/zh.html">
+<link rel="alternate" hreflang="x-default" href="https://leapwm.github.io/LeapWorld1.0/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="LeapWorld 1.0">
+<meta property="og:title" content="LeapWorld 1.0 · 面向交互式驾驶的重建场景世界模型">
+<meta property="og:description" content="LeapRec 重建真实道路场景，LeapFM 生成可控七路相机视频，LeapSim 将策略动作与下一步观测连成闭环。">
+<meta property="og:url" content="https://leapwm.github.io/LeapWorld1.0/zh.html">
+<meta property="og:image" content="https://leapwm.github.io/LeapWorld1.0/assets/og-card.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:locale:alternate" content="en_US">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="LeapWorld 1.0 · 面向交互式驾驶的重建场景世界模型">
+<meta name="twitter:description" content="LeapRec 重建真实道路场景，LeapFM 生成可控七路相机视频，LeapSim 将策略动作与下一步观测连成闭环。">
+<meta name="twitter:image" content="https://leapwm.github.io/LeapWorld1.0/assets/og-card.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400..700;1,400..600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <script>document.documentElement.classList.add("js");</script>
-<link rel="stylesheet" href="style.css">
-<script src="language.js"></script>
-<script src="content.js" defer></script>
-<script src="film.js" defer></script>
-<style>.top .language{margin-left:auto}</style>
+<link rel="stylesheet" href="style.css?v=20261231b">
+<script src="language.js?v=20261231b"></script>
+<script src="content.js?v=20261231b" defer></script>
+<script src="film.js?v=20261231b" defer></script>
+<script src="reconstruction.js?v=20261231b" defer></script>
+<script src="simulation-media.js?v=20261231b" defer></script>
+<script src="signal-motion.js?v=20261231b" defer></script>
+<script src="signal-bev.js?v=20261231b" defer></script>
+<script src="scene-edit.js?v=20261231b" defer></script>
+<script src="site.js?v=20261231b" defer></script>
+<script src="motion.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">跳至正文</a>
 <header class="top" id="top">
-  <a class="brand" href="#top"><img class="leapmotor-logo" src="assets/leapmotor.svg" width="187" height="20" alt="零跑汽车"></a>
+  <a class="brand" href="#top"><img class="leapmotor-logo" src="assets/leapmotor-light.png" width="720" height="128" alt="零跑汽车"></a>
+  <nav aria-label="主导航"><a href="#demos">效果演示</a><a href="#weather">天气</a><a href="#simulation">闭环仿真</a><a href="#overview">系统与方法</a><a href="#data">数据</a><a href="#evaluation">评估</a><a href="#outlook">2.0 展望</a><a href="#release">报告</a></nav>
   <div class="language"><span aria-current="true">中文</span><a id="switch-language" href="index.html" lang="en" hreflang="en">EN</a></div>
 </header>
 <main id="main">
@@ -30,7 +55,6 @@
   <div class="cover has-video">
     <img class="cover-photo" src="assets/hero.jpg" alt="雨夜城市道路与点云建筑的概念图">
     <canvas id="drive-film" aria-hidden="true"></canvas>
-    <canvas id="drive-film-3d" aria-hidden="true"></canvas>
     <video id="drive-video" muted loop autoplay playsinline preload="metadata" poster="assets/hero-film-poster.jpg"></video>
     <div class="cover-shade"></div>
     <div class="film-strip wrap">
@@ -38,17 +62,18 @@
     </div>
   </div>
   <div class="cover-copy wrap">
-    <div class="hero-eyebrow"><span class="pulse-dot" aria-hidden="true"></span>Leap-WorldModel Team · 零跑汽车<span class="sep" aria-hidden="true"></span>技术报告 · 2026 年 11 月</div>
+    <div class="hero-eyebrow"><span class="pulse-dot" aria-hidden="true"></span>Leap-WorldModel Team · 零跑汽车<span class="sep" aria-hidden="true"></span>技术报告 · 2026 年 12 月</div>
     <h1 id="hero-title">LeapWorld <em>1.0</em></h1>
     <div class="hero-grid">
       <p class="cover-sub">可控重建式驾驶世界模型</p>
       <div class="hero-aside">
         <p class="cover-desc">从真实道路重建三维场景，让驾驶策略在新的轨迹上获得同步的七路相机观测。</p>
+        <div class="actions"><a class="button primary" href="#method">探索技术架构 <span aria-hidden="true">→</span></a><a class="button" href="#demos">浏览演示</a></div>
       </div>
     </div>
     <dl class="hero-meta">
       <div><dt>7</dt><dd>路同步相机</dd></div>
-      <div><dt>210 万</dt><dd>原始片段</dd></div>
+      <div><dt>180 万</dt><dd>原始片段</dd></div>
       <div><dt>3</dt><dd>大模块 · rec / fm / sim</dd></div>
     </dl>
   </div>
@@ -59,6 +84,439 @@
     <source src="kepler-promo-v20.mp4" type="video/mp4">
   </video>
 </dialog>
+<section id="demos" class="showcase section" aria-labelledby="demos-title">
+  <div class="wrap">
+    <div class="chapter" data-reveal>
+      <div><span class="eyebrow">01 · 效果演示</span><h2 id="demos-title">重建与生成</h2></div>
+      <p>将真实道路记录重建为可编辑的三维资产，再沿新的轨迹与天气条件重新渲染。</p>
+    </div>
+    <div class="gallery mapping-gallery" data-reveal style="--d:160ms">
+      <section class="mapping" aria-label="大场景前馈点云建图">
+        <div class="mapping-head">
+          <div><span class="recon-kicker">前馈流式 · 与 LiDAR 对齐</span><h3>大场景点云建图</h3></div>
+          <p>前馈流式建图在线构建大场景点云，尺寸与 LiDAR 对齐。</p>
+        </div>
+        <div class="mapping-showcase">
+          <div class="mapping-stage">
+            <video id="mapping-video" muted loop playsinline controls preload="metadata" poster="assets/mapping/50861406.jpg" controlslist="nodownload noplaybackrate noremoteplayback" disablepictureinpicture aria-label="点云建图"></video>
+            <span class="mapping-id" id="mapping-label">场景 01</span>
+          </div>
+          <div class="mapping-list" id="mapping-list" role="group" aria-label="选择建图场景"></div>
+        </div>
+        <p class="rec-note">五段真实路测的在线建图结果，选择下方场景查看实时点云、周边相机视角与建图进度。</p>
+      </section>
+    </div>
+
+    <div class="gallery" data-reveal style="--d:100ms">
+      <section class="recon" aria-label="七相机重建对比">
+        <div class="recon-head">
+          <div class="recon-title"><span class="recon-kicker">LeapRec × LeapFM</span><h3>七相机重建对比</h3></div>
+          <div class="recon-controls">
+            <button type="button" class="rec-all" aria-pressed="true">七路总览</button>
+            <label>场景 <select id="rec-scene"><option value="38910535">场景1</option><option value="56170259">场景2</option></select></label>
+          </div>
+        </div>
+        <div class="rec-layout">
+          <div class="rec-view">
+            <div class="rec-wall"></div>
+            <div class="rec-stage" hidden>
+              <canvas id="rec-frame"></canvas><span class="rec-left">LeapRec</span><span class="rec-right">LeapFM</span>
+              <span class="rec-rule" aria-hidden="true"><b>↔</b></span>
+              <input type="range" id="rec-split" min="0" max="100" value="50" aria-label="拖动比较 LeapRec 与 LeapFM">
+            </div>
+            <div class="rec-transport"><button id="rec-play" type="button">播放</button><input type="range" id="rec-time" min="0" max="0" step="0.1" value="0" aria-label="播放位置"><output id="rec-clock">0.0 s</output></div>
+          </div>
+          <div class="rec-cams" role="group" aria-label="相机视角"></div>
+        </div>
+        <p class="rec-note">七路总览同步播放 LeapFM 结果。点击相机名称可放大该视角，拖动比较 LeapRec 与 LeapFM。</p>
+      </section>
+    </div>
+  </div>
+</section>
+<section id="weather" class="showcase section" aria-labelledby="weather-title">
+  <div class="wrap">
+    <div class="chapter" data-reveal>
+      <div><span class="eyebrow">02 · 天气控制</span><h2 id="weather-title">同一场景，多种天气</h2></div>
+      <p>每行对应一段真实路测场景，每列对应一种天气条件。所有场景同步播放，便于直接对比。</p>
+    </div>
+    <div class="gallery" data-reveal style="--d:100ms">
+      <section class="weather" aria-label="天气对比网格">
+        <div class="weather-head">
+          <div>
+            <span class="weather-kicker">LeapFM · 可控天气</span>
+            <h3>12 个场景 × 5 种天气</h3>
+          </div>
+          <p>同一段道路、机位与时刻，分别生成原始、晴天、雨天、雾天与雪天。</p>
+        </div>
+        <div class="weather-scroll" id="weather-grid" role="region" aria-label="按天气条件排列的场景" tabindex="0"></div>
+      </section>
+    </div>
+  </div>
+</section>
+<section id="simulation" aria-labelledby="sim-heading">
+  <div class="sim-hero">
+    <div class="wrap sim-grid">
+      <div data-reveal>
+        <span class="eyebrow">03 · LeapSim</span>
+        <h2 id="sim-heading">闭环驾驶仿真</h2>
+        <p>驾驶策略从相机画面决定加速度与转向。LeapSim 推进自车与交通状态，LeapRec 和 LeapFM 在更新后的位姿生成七路观测，供策略决定下一步动作。</p>
+      </div>
+      <figure data-reveal style="--d:120ms">
+        <figcaption>闭环仿真流程</figcaption>
+        <svg class="sim-flow" viewBox="0 0 540 310" role="img" aria-labelledby="flowname">
+<title id="flowname">驾驶策略输出动作，LeapSim 更新状态，LeapRec 渲染参考，LeapFM 生成观测并返回策略。</title>
+<defs>
+<linearGradient id="simNodeFill" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#18342a"/><stop offset="1" stop-color="#0a1713"/></linearGradient>
+<radialGradient id="simCoreFill" cx="50%" cy="45%" r="60%"><stop offset="0" stop-color="#214838"/><stop offset="1" stop-color="#0a1814"/></radialGradient>
+<marker id="simTipLime" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#c4f36b"/></marker>
+<marker id="simTipCyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#7be0d6"/></marker>
+</defs>
+<circle class="flow-halo" cx="270" cy="155" r="126"/>
+<g class="flow-edges">
+<path data-route="action" data-target="sim" d="M200 86 H334" fill="none" stroke="#c4f36b" stroke-width="2.4" stroke-linecap="round" marker-end="url(#simTipLime)"/>
+<path data-route="newpose" data-target="rec" d="M430 126 V180" fill="none" stroke="#7be0d6" stroke-width="2.4" stroke-linecap="round" marker-end="url(#simTipCyan)"/>
+<path data-route="reference" data-target="fm" d="M340 224 H206" fill="none" stroke="#c4f36b" stroke-width="2.4" stroke-linecap="round" marker-end="url(#simTipLime)"/>
+<path data-route="observation" data-target="policy" d="M110 184 V130" fill="none" stroke="#7be0d6" stroke-width="2.4" stroke-linecap="round" marker-end="url(#simTipCyan)"/>
+</g>
+<g class="flow-core">
+<circle cx="270" cy="155" r="26" fill="url(#simCoreFill)" stroke="rgba(196,243,107,.35)" stroke-width="1.2"/>
+<circle class="core-dash" cx="270" cy="155" r="32"/>
+<text class="core-main" x="270" y="153">10 Hz</text>
+<text class="core-sub" x="270" y="168">闭环</text>
+</g>
+<g class="flow-tags">
+<g class="flow-tag" data-route="action"><rect class="tag-bg" x="236" y="58" width="68" height="23" rx="11.5"/><rect class="tag-ring" x="236" y="58" width="68" height="23" rx="11.5"/><text x="270" y="74">动作</text></g><g class="flow-tag" data-route="newpose"><rect class="tag-bg" x="401" y="143" width="58" height="23" rx="11.5"/><rect class="tag-ring" x="401" y="143" width="58" height="23" rx="11.5"/><text x="430" y="159">新位姿</text></g><g class="flow-tag" data-route="reference"><rect class="tag-bg" x="236" y="229" width="68" height="23" rx="11.5"/><rect class="tag-ring" x="236" y="229" width="68" height="23" rx="11.5"/><text x="270" y="245">参考</text></g><g class="flow-tag" data-route="observation"><rect class="tag-bg" x="78" y="143" width="64" height="23" rx="11.5"/><rect class="tag-ring" x="78" y="143" width="64" height="23" rx="11.5"/><text x="110" y="159">观测反馈</text></g>
+</g>
+<g class="flow-node" data-node="policy">
+<rect class="node-body" x="20" y="48" width="180" height="78" rx="18"/>
+<rect class="node-ring" x="20" y="48" width="180" height="78" rx="18" stroke="#7be0d6"/>
+<rect class="node-badge" x="36" y="68" width="38" height="38" rx="12"/>
+<g class="node-icon" transform="translate(55 87)"><circle r="8.5"/><circle r="2" fill="currentColor" stroke="none"/><path d="M-8.2 -1.5h16.4M0 2v6.5"/></g>
+<text class="node-title" x="86" y="80">E2E 策略</text>
+<text class="node-sub" x="86" y="102">观测 → 动作</text>
+</g><g class="flow-node" data-node="sim">
+<rect class="node-body" x="340" y="48" width="180" height="78" rx="18"/>
+<rect class="node-ring" x="340" y="48" width="180" height="78" rx="18" stroke="#c4f36b"/>
+<rect class="node-badge" x="356" y="68" width="38" height="38" rx="12"/>
+<g class="node-icon" transform="translate(375 87)"><circle r="8.5"/><path d="M-2.5 -4.5 4 0-2.5 4.5Z" fill="currentColor" stroke="none"/></g>
+<text class="node-title" x="406" y="80">LeapSim</text>
+<text class="node-sub" x="406" y="102">推进仿真状态</text>
+</g><g class="flow-node" data-node="rec">
+<rect class="node-body" x="340" y="184" width="180" height="78" rx="18"/>
+<rect class="node-ring" x="340" y="184" width="180" height="78" rx="18" stroke="#7be0d6"/>
+<rect class="node-badge" x="356" y="204" width="38" height="38" rx="12"/>
+<g class="node-icon" transform="translate(375 223)"><path d="M0 -9 8 -4.5v9L0 9-8 4.5v-9Z"/><path d="M-8 -4.5 0 0 8 -4.5M0 0v9"/></g>
+<text class="node-title" x="406" y="216">LeapRec</text>
+<text class="node-sub" x="406" y="238">渲染几何参考</text>
+</g><g class="flow-node" data-node="fm">
+<rect class="node-body" x="20" y="184" width="180" height="78" rx="18"/>
+<rect class="node-ring" x="20" y="184" width="180" height="78" rx="18" stroke="#c4f36b"/>
+<rect class="node-badge" x="36" y="204" width="38" height="38" rx="12"/>
+<g class="node-icon" transform="translate(55 223)"><circle r="8.6" stroke-dasharray="1.8 2.2"/><circle r="1.7" fill="currentColor" stroke="none"/><g fill="currentColor" stroke="none"><circle cx="0" cy="-5.2" r="1.35"/><circle cx="4.5" cy="-2.6" r="1.35"/><circle cx="4.5" cy="2.6" r="1.35"/><circle cx="0" cy="5.2" r="1.35"/><circle cx="-4.5" cy="2.6" r="1.35"/><circle cx="-4.5" cy="-2.6" r="1.35"/></g></g>
+<text class="node-title" x="86" y="216">LeapFM</text>
+<text class="node-sub" x="86" y="238">生成七路观测</text>
+</g>
+</svg>
+        <button type="button" class="sim-replay">演示一次仿真步</button>
+      </figure>
+    </div>
+  </div>
+  <div class="wrap section">
+    <article id="scene-edit" class="scene-edit" data-reveal aria-labelledby="scene-edit-title">
+      <header class="se-head">
+        <div class="se-heading">
+          <span class="se-kicker">LeapSim · Scene editing</span>
+          <h3 id="scene-edit-title">场景编辑闭环</h3>
+          <p>在同一段真实道路记录上编辑场景要素，让策略在编辑后的场景中闭环重驾驶，同步输出 BEV 场景状态与多视角观测。</p>
+        </div>
+        <div class="se-status" aria-hidden="true">
+          <span class="se-sync"><i></i>10 Hz · BEV + 7V</span>
+          <span class="se-case-count"><b id="se-case-index">01</b><span>/ 04</span></span>
+        </div>
+      </header>
+      <div class="se-tabs" role="group" aria-label="选择场景">
+        <button type="button" data-scene-case="42618896" aria-pressed="true"><i>01</i><span>场景一</span><small>9.0 s · 90 f</small></button>
+        <button type="button" data-scene-case="57807588" aria-pressed="false"><i>02</i><span>场景二</span><small>15.0 s · 150 f</small></button>
+        <button type="button" data-scene-case="57865459" aria-pressed="false"><i>03</i><span>场景三</span><small>15.0 s · 150 f</small></button>
+        <button type="button" data-scene-case="58738407" aria-pressed="false"><i>04</i><span>场景四</span><small>9.0 s · 90 f</small></button>
+      </div>
+      <div class="se-layout">
+        <div class="se-lower">
+          <div class="se-main">
+            <div class="se-views">
+              <figure class="se-view se-view-origin">
+                <div class="se-view-stage">
+                  <video id="se-video-origin" muted playsinline loop preload="metadata" aria-label="原始观测"></video>
+                  <span class="se-view-badge se-view-badge-origin">原始观测</span>
+                </div>
+              </figure>
+              <figure class="se-view se-view-loopsim" id="se-view-loopsim">
+                <div class="se-view-stage">
+                  <video id="se-video-loopsim" muted playsinline loop preload="metadata" aria-label="闭环仿真"></video>
+                  <span class="se-view-badge se-view-badge-loop">闭环仿真</span>
+                  <div class="se-view-unavailable" hidden>
+                    <b>该视角仅包含原始观测</b>
+                    <span>正后视角不包含闭环仿真画面</span>
+                  </div>
+                </div>
+              </figure>
+            </div>
+            <div class="se-views-meta">
+              <span id="se-camera-label">前广角 · FrontWide</span>
+              <span id="se-timecode">00.0 / 09.0 s</span>
+            </div>
+            <div class="se-transport">
+              <button type="button" id="se-play">暂停</button>
+              <input type="range" id="se-time" min="0" max="9" step="0.05" value="0" aria-label="播放位置">
+              <output id="se-clock">0.0 s</output>
+            </div>
+            <div class="se-cams" role="group" aria-label="相机视角"></div>
+            <p class="se-note">左右并排对照原始观测与闭环仿真；点击相机切换视角，BEV 与多视角保持同步。</p>
+          </div>
+          <aside class="se-side">
+            <figure class="se-bev">
+              <figcaption><span>BEV · 场景与轨迹</span><i aria-hidden="true"></i></figcaption>
+              <div class="se-bev-stage">
+                <video id="se-video-bev" muted playsinline loop preload="metadata" aria-label="BEV 场景与轨迹"></video>
+                <span class="se-scan" aria-hidden="true"></span>
+                <span class="se-focus-frame" aria-hidden="true"></span>
+                <span class="se-bev-label" id="se-bev-case">场景一</span>
+              </div>
+              <div class="se-legend">
+                <span><i class="ego"></i>自车</span>
+                <span><i class="hist"></i>历史轨迹</span>
+                <span><i class="actor"></i>场景目标</span>
+              </div>
+            </figure>
+          </aside>
+        </div>
+        <div class="se-loop" aria-hidden="true">
+          <span>编辑场景</span><i></i><span>BEV 状态</span><i></i><span>多视角观测</span><i></i><span>策略闭环</span>
+          <b></b>
+        </div>
+      </div>
+    </article>
+    <div class="sim-cards">
+      <article id="signals" class="signal-study" data-reveal>
+        <div class="signal-head"><h3>红绿灯闭环对比</h3></div>
+        <div class="signal-tabs" role="group" aria-label="原版本场景表现"><button type="button" data-signal-case="early-start" aria-pressed="true">红灯提前起步</button><button type="button" data-signal-case="turning-zone" aria-pressed="false">待转区闯红灯</button><button type="button" data-signal-case="vehicle-roll" aria-pressed="false">等灯时溜车</button><button type="button" data-signal-case="red-crossing" aria-pressed="false">路口闯红灯</button></div>
+        <div class="signal-layout">
+          <section class="signal-bev" aria-label="同场景同步俯视图">
+            <figure class="bev-view">
+              <figcaption>同场景俯视 · 原版本与闭环版本</figcaption>
+              <div class="bev-canvas"><canvas width="800" height="1600" aria-label="两版共用的路口、信号相位与自车运动示意"></canvas></div>
+              <div class="bev-readout">
+                <span><b>原版本</b><em data-bev-status="0"></em></span>
+                <span><b>闭环版本</b><em data-bev-status="1"></em></span>
+                <span class="bev-time" data-bev-time></span>
+              </div>
+              <output></output>
+            </figure>
+          </section>
+          <div class="signal-pair">
+            <figure class="signal-video">
+              <figcaption>原版本</figcaption>
+              <div class="signal-stage"><video id="signal-film-origin" controls controlslist="nodownload noplaybackrate noremoteplayback" disablepictureinpicture muted loop playsinline preload="none" src="assets/signals/early-start/origin.mp4" poster="assets/signals/early-start/origin.jpg" aria-label="原版本 · 红绿灯闭环对比"></video><i class="signal-focus" aria-hidden="true"></i></div>
+            </figure>
+            <figure class="signal-video">
+              <figcaption>闭环版本</figcaption>
+              <div class="signal-stage"><video id="signal-film-loopsim" controls controlslist="nodownload noplaybackrate noremoteplayback" disablepictureinpicture muted loop playsinline preload="none" src="assets/signals/early-start/loopsim.mp4" poster="assets/signals/early-start/loopsim.jpg" aria-label="闭环版本 · 红绿灯闭环对比"></video><i class="signal-focus" aria-hidden="true"></i></div>
+            </figure>
+          </div>
+        </div>
+        <p class="signal-caption" aria-live="polite"></p>
+        <p class="bev-note">两版共用同一路口、信号相位与周边车流，俯视图叠加两辆自车，仅示意相对前进与停留，位置无米制标定。灯组与倒计时取自各版本同帧的前窄角画面，车辆运动根据静态背景的尺度变化估计，并按各自片段的接近段分别标定。</p>
+      </article>
+    </div>
+  </div>
+</section>
+<section id="overview" class="wrap section">
+  <div class="system-summary">
+    <div class="chapter" data-reveal>
+      <div><span class="eyebrow">04 · 系统与方法</span><h2>系统与方法</h2></div>
+      <p>采集车只走过一条路线。当自车向侧方偏移，原先被遮挡的路面会进入视野。LeapRec 提供这个位置已有的几何证据，LeapFM 补全目标视角的观测，LeapSim 将下一次观测与策略实际执行的动作关联。</p>
+    </div>
+    <figure class="plate wide" data-reveal style="--d:120ms"><button class="zoom" data-figure="system"><img src="assets/system.jpg" alt="LeapWorld 中的动作与观测闭环：执行的动作更新 LeapSim 状态，LeapRec 渲染新位姿，LeapFM 生成下一步观测" loading="lazy"><span>放大系统图</span></button><figcaption>图 1 · LeapWorld 中的动作与观测。执行的动作决定下一个相机位姿；LeapRec 在新位姿渲染场景，LeapFM 结合渲染结果与更新后的布局生成下一步观测。只有与实际执行动作一致的帧才进入策略历史。</figcaption></figure>
+  </div>
+  <div id="method" class="method-tabs" role="group" aria-label="技术模块"><button data-module="rec" aria-pressed="true">LeapRec <small>重建</small></button><button data-module="fm" aria-pressed="false">LeapFM <small>生成</small></button><button data-module="sim" aria-pressed="false">LeapSim <small>仿真</small></button></div>
+  <div id="atlas"></div>
+</section>
+<section id="data" class="data-band">
+  <div class="wrap section">
+    <div class="chapter" data-reveal>
+      <div><span class="eyebrow">05 · 数据</span><h2>一次采集，三类监督</h2></div>
+      <p>真实车队记录提供驾驶外观；CARLA-UE5 提供几何、密集标注与行为分支；单视角游戏画面用于前馈几何学习。</p>
+    </div>
+    <small data-reveal>数据规模 · 技术报告</small>
+    <div class="numbers">
+      <div><strong><span class="num" data-count="180" data-decimals="0">180</span><span class="unit">万</span></strong><p>三类来源的原始片段</p></div>
+      <div><strong><span class="num" data-count="155.5" data-decimals="1">155.5</span><span class="unit">万</span></strong><p>通过质量筛选的片段</p></div>
+      <div><strong><span class="num" data-count="140" data-decimals="0">140</span><span class="unit">万</span></strong><p>训练片段 · 约 11,660 小时</p></div>
+    </div>
+    <details><summary>查看数据划分与训练采样</summary><p>LeapData 提供约 100 万段 30 秒真实车队片段，来自四路前向与三路后向相机；CARLA-UE5 提供 75 万段仿真片段，含密集深度、语义与实例标注、3D 跟踪框、矢量地图、信号状态与自车位姿；5 万段单视角游戏画面用于训练前馈几何模型。每个片段时长 30 秒，10 Hz 采样。训练、验证和测试集按母场景以 90% / 5% / 5% 划分，轨迹分支、重建资产和天气变体随母场景进入同一集合。第 1–2 阶段 85% 抽样自 LeapData、15% 来自 CARLA；第 3 阶段、多条件后训练与少步蒸馏仅使用 LeapData。过采样前，常规驾驶占训练片段的 85%，碰撞占 0.5%；稀有天气、夜间驾驶与低频交互的采样频率是常规样本的 3–5 倍。</p><button class="textlink" data-figure="data">查看数据流程图</button></details>
+  </div>
+</section>
+<section class="section wrap" id="evaluation">
+  <div class="chapter" data-reveal>
+    <div><span class="eyebrow">06 · 评估</span><h2 id="eval-title">评估与结果</h2></div>
+    <p>LeapRec 与真实图像和 LiDAR 深度对比；LeapFM 检验参考帧作用与天气编辑效果；LeapSim 在闭环驾驶前 8 秒内与车辆里程计对比。</p>
+  </div>
+  <div class="result-cards" data-reveal>
+    <article><strong>27.8<small> dB</small></strong><h3>LeapRec 平均 PSNR</h3><p>OmniRe 为 21.95 dB · SSIM 0.83 · LPIPS 0.27</p></article>
+    <article><strong>+0.47<small> dB</small></strong><h3>原视角参考帧增益</h3><p>5 万训练步下 LeapFM 的 PSNR 提升 · SSIM +0.0094</p></article>
+    <article><strong>95.7–100<small>%</small></strong><h3>CLIP 天气 top-1 匹配</h3><p>晴天、雾天、雪天全部命中 · 雨天 95.7%</p></article>
+    <article><strong>1.88<small> m</small></strong><h3>LeapSim 平均 ADE</h3><p>前 8 秒 · FDE 4.73 m · TRR@2 m 74.1%</p></article>
+  </div>
+  <div class="result-grid">
+    <article class="result-card" data-reveal>
+      <header><span>6.1</span><h3>重建质量与深度误差</h3></header>
+      <div class="table-scroll"><table class="eval-table result-table">
+        <thead><tr><th scope="col">重建</th><th scope="col">PSNR (dB) ↑</th><th scope="col">SSIM ↑</th><th scope="col">LPIPS ↓</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">OmniRe</th><td>21.95</td><td>0.62</td><td>0.60</td></tr>
+          <tr><th scope="row">LeapRec（场景平均）</th><td><b>27.8</b></td><td><b>0.83</b></td><td><b>0.27</b></td></tr>
+        </tbody>
+      </table></div>
+      <p class="result-note">两种方法在相同的真实场景上评估，各场景在均值中权重相同。</p>
+      <div class="table-scroll"><table class="eval-table result-table">
+        <thead><tr><th scope="col">深度 AbsRel ↓</th><th scope="col">单帧</th><th scope="col">流式</th><th scope="col">降低</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">0–10 m</th><td>0.0095</td><td>0.0088</td><td>7.4%</td></tr>
+          <tr><th scope="row">10–50 m</th><td>0.0492</td><td>0.0488</td><td>0.8%</td></tr>
+          <tr><th scope="row">50–100 m</th><td>0.0932</td><td>0.0908</td><td>2.6%</td></tr>
+          <tr><th scope="row">整体</th><td>0.0356</td><td>0.0350</td><td>1.7%</td></tr>
+        </tbody>
+      </table></div>
+      <p class="result-note">每个距离区间各自定义有效深度观测；整体值在完整距离范围内单独计算，而非三个区间均值的平均。</p>
+    </article>
+    <article class="result-card" data-reveal style="--d:80ms">
+      <header><span>6.2</span><h3>参考帧与天气控制</h3></header>
+      <p>在 5 万训练步时，加入原视角参考帧使 LeapFM 的 PSNR 较无参考帧的基座模型提升 0.47 dB，SSIM 提升 0.0094。</p>
+      <div class="table-scroll"><table class="eval-table result-table">
+        <thead><tr><th scope="col">天气</th><th scope="col">CLIP top-1 (%) ↑</th><th scope="col">CLIP 相似度 ↑</th><th scope="col">内容相似度 ↑</th><th scope="col">时序相似度 ↑</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">原始</th><td>—</td><td>—</td><td>1.000</td><td>0.989</td></tr>
+          <tr><th scope="row">晴天</th><td>100.0</td><td>0.223</td><td>0.859</td><td>0.989</td></tr>
+          <tr><th scope="row">雨天</th><td>95.7</td><td>0.249</td><td>0.836</td><td>0.986</td></tr>
+          <tr><th scope="row">雾天</th><td>100.0</td><td>0.286</td><td>0.678</td><td>0.987</td></tr>
+          <tr><th scope="row">雪天</th><td>100.0</td><td>0.263</td><td>0.709</td><td>0.986</td></tr>
+        </tbody>
+      </table></div>
+      <p class="result-note">各片段以同一来源、轨迹、布局与采样种子编辑。CLIP ViT-B/32 对四种天气提示排序；内容与时序相似度使用 DINO ViT-B/16 特征。雾天的图文相似度最高，与原视频的 DINO 相似度最低。</p>
+    </article>
+    <article class="result-card result-card-wide" data-reveal>
+      <header><span>6.3</span><h3>闭环轨迹一致性</h3></header>
+      <p>每次运行从记录的车辆状态起步；LeapSim 定位与车辆里程计按 0.1 秒间隔在前 8 秒内对比。对齐后初始位置差异不超过 0.15 m。</p>
+      <div class="result-split">
+        <div class="table-scroll"><table class="eval-table result-table compact">
+          <thead><tr><th scope="col">指标</th><th scope="col">均值</th><th scope="col">中位数</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">ADE (m) ↓</th><td><b>1.88</b></td><td>1.22</td></tr>
+            <tr><th scope="row">FDE (m) ↓</th><td>4.73</td><td>4.17</td></tr>
+            <tr><th scope="row">横向误差 (m) ↓</th><td>0.52</td><td>0.26</td></tr>
+            <tr><th scope="row">纵向误差 (m) ↓</th><td>1.56</td><td>1.18</td></tr>
+            <tr><th scope="row">速度 MAE (km/h) ↓</th><td>2.71</td><td>2.71</td></tr>
+            <tr><th scope="row">航向 MAE (°) ↓</th><td>0.73</td><td>0.63</td></tr>
+            <tr><th scope="row">TRR@1 m (%) ↑</th><td>57.7</td><td>—</td></tr>
+            <tr><th scope="row">TRR@2 m (%) ↑</th><td>74.1</td><td>—</td></tr>
+            <tr><th scope="row">TRR@5 m (%) ↑</th><td>84.8</td><td>—</td></tr>
+          </tbody>
+        </table></div>
+        <div class="table-scroll"><table class="eval-table result-table compact">
+          <thead><tr><th scope="col">窗口</th><th scope="col">TRR@1 m</th><th scope="col">TRR@2 m</th><th scope="col">TRR@5 m</th><th scope="col">ADE</th><th scope="col">FDE</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">4 s</th><td>85.6%</td><td>93.2%</td><td>100.0%</td><td>0.57 m</td><td>1.36 m</td></tr>
+            <tr><th scope="row">6 s</th><td>70.5%</td><td>82.1%</td><td>94.1%</td><td>1.17 m</td><td>3.33 m</td></tr>
+            <tr><th scope="row">8 s</th><td>57.7%</td><td>74.1%</td><td>84.8%</td><td>1.88 m</td><td>4.73 m</td></tr>
+            <tr><th scope="row">10 s</th><td>42.6%</td><td>60.7%</td><td>75.5%</td><td>2.83 m</td><td>6.66 m</td></tr>
+          </tbody>
+        </table></div>
+      </div>
+      <figure class="result-figure">
+        <img src="assets/results-controls.jpg" alt="一次闭环运行前 8 秒的速度、转向角与纵向加速度曲线：记录与 LeapSim 对比" loading="lazy">
+        <figcaption>一次闭环运行的控制曲线。实线为记录，虚线为 LeapSim（前 8 秒）。10 秒窗口仅包含持续至少 10 秒的运行。</figcaption>
+      </figure>
+      <p class="result-note">TRR@δ 为位移误差落在 δ 米以内的采样占比；4、6、8 秒窗口覆盖同一批运行。</p>
+    </article>
+  </div>
+  <details class="eval-more" data-reveal><summary>指标与评估方法</summary>
+    <div class="protocol">
+      <details open><summary>重建质量与深度误差</summary><p>用 PSNR、SSIM 与 LPIPS 将渲染结果与记录图像对比，各场景在每项指标的均值中权重相同。深度误差为相对有效深度观测的平均绝对相对误差（AbsRel），按距离区间及完整范围分别统计。流式深度模型使用以目标帧为中心的 11 帧窗口（前后各 5 帧，10 Hz 下约 0.5 秒前瞻）。</p></details>
+      <details><summary>参考帧与天气编辑</summary><p>参考帧对比在 5 万训练步时进行，每段片段随机采样帧并填充至 768 × 1280。天气编辑对同一片段使用相同的来源、轨迹、布局与采样种子，生成晴天、雨天、雾天与雪天版本。CLIP ViT-B/32 逐帧对四种天气提示排序，CLIP 相似度比较图像与提示嵌入；内容与时序相似度使用 DINO ViT-B/16 特征，分别与记录帧和相邻编辑帧对比。</p></details>
+      <details><summary>闭环轨迹一致性</summary><p>轨迹在记录起点位置与航向对齐，按 0.1 秒间隔比较。位移误差为仿真与记录自车位置之间的距离，ADE 为其均值，FDE 为末端值。速度由位置中心差分得到，航向误差折算到最短有符号角。横向误差为仿真位置到记录路径的投影距离；纵向误差比较同一时刻沿路径前进的弧长。TRR@δ 为位移误差不超过 δ 米的采样占比。</p></details>
+    </div>
+  </details>
+  <aside class="limit" data-reveal><b>适用边界</b><p>原始行驶中始终被遮挡的表面没有直接视觉依据，生成的侧向画面可能把路缘放在错误的深度。反光与运动目标也会让支撑掩码不可靠。编辑之后，早期帧可能仍显示车辆旧位置或信号灯旧相位；随着生成帧进入观测历史，这类冲突可能持续存在。</p></aside>
+</section>
+<section id="outlook" class="outlook" aria-labelledby="outlook-title">
+  <div class="wrap section">
+    <div class="outlook-heading" data-reveal>
+      <div class="outlook-date">预计 2027 年上半年发布</div>
+      <h2 id="outlook-title">LeapWorld <em>2.0</em></h2>
+    </div>
+    <p class="outlook-intro" data-reveal>LeapWorld 2.0 将采用全新的端到端生成架构，实现自动驾驶场景的交互式仿真。驾驶策略每执行一次动作，世界模型就生成下一步观测，让策略在自身决策带来的新场景中继续驾驶。</p>
+    <h3 data-reveal>E2E 驾驶模型的强化学习链路</h3>
+    <div class="training-diagram" data-mode="drive" data-reveal>
+      <svg class="loop-flow" viewBox="0 0 560 404" role="img" aria-labelledby="loop-title loop-description">
+<title id="loop-title">交互驾驶与策略训练双闭环</title>
+<desc id="loop-description">策略向世界模型发送动作，世界模型回传观测。仿真轨迹和奖励用于更新策略。</desc>
+<defs>
+<linearGradient id="lwNodeFill" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#18342a"/><stop offset="1" stop-color="#0a1713"/></linearGradient>
+<marker id="lwTipLime" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#c4f36b"/></marker>
+<marker id="lwTipCyan" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10Z" fill="#7be0d6"/></marker>
+</defs>
+<circle class="flow-halo" cx="280" cy="210" r="178"/>
+<g class="loop-edges">
+<path data-layer="drive" data-route="action" data-target="world" d="M122 100 C122 18 438 18 438 96" fill="none" stroke="#c4f36b" stroke-width="2.5" stroke-linecap="round" marker-end="url(#lwTipLime)"/>
+<path data-layer="drive" data-route="observation" data-target="policy" d="M340 166 C312 236 248 236 224 166" fill="none" stroke="#c4f36b" stroke-width="2.5" stroke-linecap="round" marker-end="url(#lwTipLime)"/>
+<path data-layer="train" data-route="rollout" data-target="rl" d="M438 186 V306 Q438 336 408 336 H384" fill="none" stroke="#7be0d6" stroke-width="2.5" stroke-linecap="round" marker-end="url(#lwTipCyan)"/>
+<path data-layer="train" data-route="update" data-target="policy" d="M182 336 H126 Q92 336 92 304 V192" fill="none" stroke="#7be0d6" stroke-width="2.5" stroke-linecap="round" marker-end="url(#lwTipCyan)"/>
+</g>
+<g class="flow-tags">
+<g class="flow-tag" data-layer="drive" data-route="action"><rect class="tag-bg" x="244" y="58" width="72" height="23" rx="11.5"/><rect class="tag-ring" x="244" y="58" width="72" height="23" rx="11.5"/><text x="280" y="44">驾驶动作</text></g><g class="flow-tag" data-layer="drive" data-route="observation"><rect class="tag-bg" x="234" y="207" width="92" height="23" rx="11.5"/><rect class="tag-ring" x="234" y="207" width="92" height="23" rx="11.5"/><text x="280" y="223">下一帧观测</text></g><g class="flow-tag" data-layer="train" data-route="rollout"><rect class="tag-bg" x="399" y="249" width="78" height="23" rx="11.5"/><rect class="tag-ring" x="399" y="249" width="78" height="23" rx="11.5"/><text x="438" y="265">轨迹与奖励</text></g><g class="flow-tag" data-layer="train" data-route="update"><rect class="tag-bg" x="60" y="249" width="64" height="23" rx="11.5"/><rect class="tag-ring" x="60" y="249" width="64" height="23" rx="11.5"/><text x="92" y="265">更新权重</text></g>
+</g>
+<g class="flow-node" data-node="policy" data-participate="drive train">
+<rect class="node-body" x="24" y="100" width="196" height="86" rx="19"/>
+<rect class="node-ring" x="24" y="100" width="196" height="86" rx="19"/>
+<rect class="node-badge" x="40" y="124" width="38" height="38" rx="12"/>
+<text class="node-badge-text" x="59" y="148">πθ</text>
+<text class="node-title" x="90" y="134">驾驶策略</text>
+<text class="node-sub" x="90" y="156">观测 → 动作</text>
+</g><g class="flow-node" data-node="world" data-participate="drive train">
+<rect class="node-body" x="340" y="100" width="196" height="86" rx="19"/>
+<rect class="node-ring" x="340" y="100" width="196" height="86" rx="19"/>
+<rect class="node-badge" x="356" y="124" width="38" height="38" rx="12"/>
+<text class="node-badge-text" x="375" y="148">W</text>
+<text class="node-title" x="406" y="134">世界模型</text>
+<text class="node-sub" x="406" y="156">LeapWorld 2.0</text>
+</g><g class="flow-node" data-node="rl" data-participate="train">
+<rect class="node-body" x="182" y="292" width="196" height="86" rx="19"/>
+<rect class="node-ring" x="182" y="292" width="196" height="86" rx="19"/>
+<rect class="node-badge" x="198" y="316" width="38" height="38" rx="12"/>
+<text class="node-badge-text" x="217" y="340">RL</text>
+<text class="node-title" x="248" y="326">强化学习</text>
+<text class="node-sub" x="248" y="348">轨迹 + 奖励 → 更新</text>
+</g>
+</svg>
+      <div class="loop-controls"><button type="button" data-mode="drive" aria-pressed="true">单步驾驶</button><button type="button" data-mode="train" aria-pressed="false">策略更新</button></div>
+      <div aria-live="polite"><p data-copy="drive">每个仿真步，策略根据当前观测选择动作。世界模型生成下一帧观测，交回策略继续驾驶。</p><p data-copy="train">每轮驾驶收集动作、观测与奖励。强化学习利用这些轨迹更新驾驶策略，再用更新后的策略开始下一轮仿真。</p><p class="outlook-preview">我们计划在相同初始场景下，并排展示强化学习前后的闭环驾驶片段，对照策略的动作、车辆轨迹与奖励变化。</p></div>
+    </div>
+  </div>
+</section>
+<section id="release" class="release" aria-labelledby="release-title">
+  <div class="wrap release-inner" data-reveal>
+    <div><span class="eyebrow">报告</span><h2 id="release-title">技术报告</h2><p>LeapWorld 1.0：重建场景中的交互式驾驶世界模型（A World Model for Interactive Driving in Reconstructed Scenes）。2026 年 12 月 · 32 页，PDF。</p></div>
+    <a class="button" id="report-link" href="report/LeapWorld-1.0.pdf" target="_blank" rel="noopener">阅读技术报告（PDF） <span aria-hidden="true">↓</span></a>
+  </div>
+</section>
 </main>
+<footer class="wrap footer">
+  <div class="brand"><img class="leapmotor-logo" src="assets/leapmotor-dark.png" width="720" height="128" alt="零跑汽车"></div>
+  <span>© 2026 Leap-WorldModel Team · LEAPMOTOR Inc.</span>
+  <a href="#top">返回顶部 ↑</a>
+</footer>
+<dialog id="figure-dialog"><div><b id="figure-title"></b><button type="button" id="dismiss">关闭</button></div><img id="large-figure" alt=""></dialog>
+<script src="atlas.js"></script>
+<script src="training-loop.js?v=20261230c"></script>
 </body>
 </html>
