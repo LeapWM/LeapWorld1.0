@@ -3,8 +3,6 @@ const sceneChoice = rec.querySelector("select");
 const frame = rec.querySelector("canvas");
 const ctxRec = frame.getContext("2d");
 const split = rec.querySelector("#rec-split");
-const timeline = rec.querySelector("#rec-time");
-const playButton = rec.querySelector("#rec-play");
 const chinese = document.documentElement.lang.startsWith("zh");
 const cameraNames = [
   ["FrontLeft","左前","Front left"], ["FrontWide","前广角","Front wide"],
@@ -28,7 +26,7 @@ function selectCamera(key) {
     ghost.getContext("2d").drawImage(source,0,0);
   }
   camera = key;
-  loadPair(false);
+  loadPair();
   const destination = key ? frame : tile;
   if (!reduceMotion.matches && from.width) {
     const to = destination.getBoundingClientRect();
@@ -54,11 +52,8 @@ function paintComparison() {
   if (x) ctxRec.drawImage(media,0,0,x,h,0,0,x,h);
   if (w>x) ctxRec.drawImage(media,w+x,0,w-x,h,x,0,w-x,h);
   }
-  timeline.value = media.currentTime;
-  rec.querySelector("output").textContent = media.currentTime.toFixed(1)+" s";
 }
-function loadPair(reset) {
-  const start = reset ? 0 : Number(timeline.value);
+function loadPair() {
   wall.hidden = Boolean(camera);
   frame.parentElement.hidden = !camera;
   overview.setAttribute("aria-pressed",String(!camera));
@@ -81,18 +76,10 @@ function loadPair(reset) {
   }
   let firstPaint = true;
   ctxRec.clearRect(0,0,frame.width,frame.height);
-  function updatePlay() {
-    if (media !== video) return;
-    playButton.textContent = video.paused ? (chinese?"播放":"Play") : (chinese?"暂停":"Pause");
-  }
-  updatePlay();
-  video.onplay = video.onpause = updatePlay;
   video.onloadedmetadata = () => {
     if (media !== video) return;
     if (camera) { frame.width = video.videoWidth/2; frame.height = video.videoHeight; }
-    timeline.max = Math.max(0,video.duration-.1).toFixed(1);
-    video.currentTime = Math.min(start,Number(timeline.max));
-    if (wantsPlayback && !rec.hidden) video.play().catch(updatePlay);
+    if (wantsPlayback && !rec.hidden) video.play().catch(()=>{});
   };
   video.ontimeupdate = video.onloadeddata = video.onseeked = () => {
     if (media !== video || video.readyState < 2 || video.seeking) return;
@@ -167,20 +154,14 @@ for (const [key,zh,en] of cameraNames) {
 }
 overview.onclick = () => selectCamera(null);
 function openReconstruction() {
-  if (!media) loadPair(true);
+  if (!media) loadPair();
   else if (wantsPlayback) media.play().catch(()=>{});
 }
-sceneChoice.onchange = () => loadPair(true);
+sceneChoice.onchange = () => loadPair();
 split.oninput = () => {
   rec.style.setProperty("--split",split.value+"%");
   paintComparison();
 };
-playButton.onclick = () => {
-  wantsPlayback = media.paused;
-  if (wantsPlayback) media.play().catch(()=>{});
-  else media.pause();
-};
-timeline.oninput = () => { if (media.readyState) media.currentTime = Number(timeline.value); };
 
 let hintFrame = 0;
 let hintDone = false;

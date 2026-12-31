@@ -44,15 +44,12 @@
   const unavailable = root.querySelector(".se-view-unavailable");
   const bevVideo = root.querySelector("#se-video-bev");
   const bevStage = root.querySelector(".se-bev-stage");
-  const timeInput = root.querySelector("#se-time");
-  const clock = root.querySelector("#se-clock");
   const timecode = root.querySelector("#se-timecode");
   const cameraLabel = root.querySelector("#se-camera-label");
-  const playBtn = root.querySelector("#se-play");
   const caseIndexEl = root.querySelector("#se-case-index");
   const bevCaseEl = root.querySelector("#se-bev-case");
 
-  if (!originVideo || !loopVideo || !bevVideo || !timeInput || !playBtn) return;
+  if (!originVideo || !loopVideo || !bevVideo) return;
 
   let currentCase = caseIds[0];
   let currentCam = "FrontWide";
@@ -102,10 +99,6 @@
     return isZh ? `${cam.zh} · ${cam.key}` : `${cam.en} · ${cam.key}`;
   }
 
-  function formatSeconds(value) {
-    return `${Number(value).toFixed(1)} s`;
-  }
-
   function setSource(video, src, poster) {
     const oldSrc = video.getAttribute("src");
     if ((oldSrc || "") === (src || "")) return false;
@@ -123,26 +116,18 @@
     return true;
   }
 
-  function updatePlayLabel() {
-    const playing = !originVideo.paused && !originVideo.ended;
-    playBtn.textContent = isZh ? (playing ? "暂停" : "播放") : (playing ? "Pause" : "Play");
-    playBtn.setAttribute("aria-label", isZh ? (playing ? "暂停播放" : "播放") : (playing ? "Pause playback" : "Play"));
-  }
-
   function updateTimeUI(t, max) {
-    const duration = max || Number(timeInput.max) || DURATIONS[currentCase] || originVideo.duration || 0;
+    if (!timecode) return;
+    const duration = max || DURATIONS[currentCase] || originVideo.duration || 0;
     const clamped = Math.max(0, Math.min(duration, t));
-    timeInput.value = clamped.toFixed(2);
-    clock.textContent = formatSeconds(clamped);
     timecode.textContent = `${clamped.toFixed(1).padStart(4, "0")} / ${duration.toFixed(1).padStart(4, "0")} s`;
   }
 
   /* ---------- source loading ---------- */
-  function loadCurrent(resetTime) {
+  function loadCurrent() {
     const compare = LOOPSIM_CAMS.has(currentCam);
     const casePath = `${BASE}${currentCase}/`;
     const poster = `${casePath}posters/${currentCam}.jpg`;
-    const start = resetTime ? 0 : (Number(timeInput.value) || 0);
 
     setSource(originVideo, `${casePath}origin/${currentCam}.mp4`, poster);
     setSource(loopVideo, compare ? `${casePath}loopsim/${currentCam}.mp4` : null, compare ? poster : null);
@@ -152,11 +137,9 @@
     if (unavailable) unavailable.hidden = compare;
 
     const duration = DURATIONS[currentCase] || 0;
-    timeInput.max = duration.toFixed(2);
-    updateTimeUI(start, duration);
+    updateTimeUI(0, duration);
 
     if (visible && wantsPlayback) playAll();
-    updatePlayLabel();
   }
 
   function updateActiveCameraUI() {
@@ -202,20 +185,6 @@
     const total = timelineDuration || DURATIONS[currentCase] || 1;
     const ratio = Math.max(0, Math.min(1, t / total));
     return Math.min(Math.max(0, dur - 0.02), ratio * dur);
-  }
-
-  function seekAll(t) {
-    const duration = Number(timeInput.max) || DURATIONS[currentCase] || 0;
-    const clamped = Math.max(0, Math.min(duration, Number(t) || 0));
-
-    if (originVideo.readyState >= 1) originVideo.currentTime = clamped;
-    if (loopVideo.readyState >= 1 && loopVideo.getAttribute("src")) {
-      loopVideo.currentTime = clamped;
-    }
-    if (bevVideo.readyState >= 1 && Number.isFinite(bevVideo.duration) && bevVideo.duration > 0) {
-      bevVideo.currentTime = bevTimeFor(clamped, duration);
-    }
-    updateTimeUI(clamped, duration);
   }
 
   function tick() {
@@ -307,7 +276,7 @@
     });
 
     updateActiveCameraUI();
-    loadCurrent(true);
+    loadCurrent();
     if (!initial) animateCaseSwitch();
   }
 
@@ -316,7 +285,7 @@
     if (!CAMERAS.some((c) => c.key === key)) return;
     currentCam = key;
     updateActiveCameraUI();
-    loadCurrent(false);
+    loadCurrent();
     animateCameraSwitch();
   }
 
@@ -325,21 +294,7 @@
     tab.addEventListener("click", () => selectCase(tab.dataset.sceneCase));
   });
 
-  timeInput.addEventListener("input", () => seekAll(timeInput.value));
-
-  playBtn.addEventListener("click", () => {
-    wantsPlayback = originVideo.paused || originVideo.ended;
-    if (wantsPlayback) playAll();
-    else pauseAll();
-    updatePlayLabel();
-  });
-
-  originVideo.addEventListener("play", () => {
-    updatePlayLabel();
-    ensureTick();
-  });
-  originVideo.addEventListener("pause", updatePlayLabel);
-  originVideo.addEventListener("ended", updatePlayLabel);
+  originVideo.addEventListener("play", ensureTick);
 
   /* ---------- viewport autoplay ---------- */
   if ("IntersectionObserver" in window) {
@@ -367,7 +322,6 @@
       if (reduceMotion.matches) {
         wantsPlayback = false;
         pauseAll();
-        updatePlayLabel();
       }
     });
   }
@@ -377,5 +331,4 @@
   loopVideo.muted = true;
   bevVideo.muted = true;
   selectCase(caseIds[0], true);
-  updatePlayLabel();
 })();

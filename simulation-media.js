@@ -58,7 +58,7 @@ function traceSimulation() {
   });
 }
 
-simulationFigure.querySelector("button").onclick = traceSimulation;
+simulationFigure.querySelector("button")?.addEventListener("click", traceSimulation);
 new IntersectionObserver(([entry]) => {
   simVisible = entry.isIntersecting;
   traceSimulation();

@@ -29,61 +29,51 @@
 <meta name="twitter:image" content="https://leapwm.github.io/LeapWorld1.0/assets/og-card.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400..700;1,400..600&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400..700;1,400..600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <script>document.documentElement.classList.add("js");</script>
-<link rel="stylesheet" href="style.css?v=20261231b">
-<script src="language.js?v=20261231b"></script>
-<script src="content.js?v=20261231b" defer></script>
-<script src="film.js?v=20261231b" defer></script>
-<script src="reconstruction.js?v=20261231b" defer></script>
-<script src="simulation-media.js?v=20261231b" defer></script>
-<script src="signal-motion.js?v=20261231b" defer></script>
-<script src="signal-bev.js?v=20261231b" defer></script>
-<script src="scene-edit.js?v=20261231b" defer></script>
-<script src="site.js?v=20261231b" defer></script>
-<script src="motion.js" defer></script>
+<link rel="stylesheet" href="style.css?v=20261231q">
+<script src="language.js?v=20261231q"></script>
+<script src="content.js?v=20261231q" defer></script>
+<script src="reconstruction.js?v=20261231q" defer></script>
+<script src="simulation-media.js?v=20261231q" defer></script>
+<script src="signal-motion.js?v=20261231q" defer></script>
+<script src="signal-bev.js?v=20261231q" defer></script>
+<script src="scene-edit.js?v=20261231q" defer></script>
+<script src="site.js?v=20261231q" defer></script>
+<script src="hero.js?v=20261231q" defer></script>
+<script src="motion.js?v=20261231q" defer></script>
 </head>
-<body>
+<body id="top" class="film-mode">
 <a class="skip" href="#main">Skip to content</a>
-<header class="top" id="top">
+<header class="top">
   <a class="brand" href="#top"><img class="leapmotor-logo" src="assets/leapmotor-light.png" width="720" height="128" alt="Leapmotor"></a>
   <nav aria-label="Main navigation"><a href="#demos">Demos</a><a href="#weather">Weather</a><a href="#simulation">Simulation</a><a href="#overview">Method</a><a href="#data">Data</a><a href="#evaluation">Evaluation</a><a href="#outlook">2.0 outlook</a><a href="#release">Report</a></nav>
   <div class="language"><span aria-current="true">EN</span><a id="switch-language" href="zh.html" lang="zh-CN" hreflang="zh-CN">中文</a></div>
 </header>
 <main id="main">
-<section class="masthead" aria-labelledby="hero-title">
+<section class="masthead" aria-labelledby="hero-title" data-state="opening">
   <div class="cover has-video">
     <img class="cover-photo" src="assets/hero.jpg" alt="Concept illustration of a city road after rain, with buildings resolving into points.">
-    <canvas id="drive-film" aria-hidden="true"></canvas>
-    <video id="drive-video" muted loop autoplay playsinline preload="metadata" poster="assets/hero-film-poster.jpg"></video>
+    <video id="drive-video" src="kepler-promo-v20.mp4?v=20261231q" muted playsinline preload="auto" poster="assets/hero-film-poster.jpg" aria-hidden="true"></video>
     <div class="cover-shade"></div>
-    <div class="film-strip wrap">
-      <div class="film-meta"><span id="film-caption">Real capture · points and Gaussians · driving view</span><span class="film-actions"><button type="button" id="film-open">Watch full film</button><button type="button" id="film-play">Pause film</button></span></div>
-    </div>
   </div>
+  <div class="hero-curtain" aria-hidden="true"></div>
   <div class="cover-copy wrap">
-    <div class="hero-eyebrow"><span class="pulse-dot" aria-hidden="true"></span>Leap-WorldModel Team · LEAPMOTOR Inc.<span class="sep" aria-hidden="true"></span>Technical report · December 2026</div>
-    <h1 id="hero-title">LeapWorld <em>1.0</em></h1>
-    <div class="hero-grid">
-      <p class="cover-sub">A controllable, reconstructive world model for driving.</p>
-      <div class="hero-aside">
-        <p class="cover-desc">Reconstruct a recorded road in 3D and generate synchronized observations from seven cameras as a driving policy takes a new trajectory.</p>
-        <div class="actions"><a class="button primary" href="#method">Explore the method <span aria-hidden="true">→</span></a><a class="button" href="#demos">View demos</a></div>
+    <div class="hero-open">
+      <div class="hero-eyebrow"><span class="pulse-dot" aria-hidden="true"></span>Leap-WorldModel Team · LEAPMOTOR Inc.<span class="sep" aria-hidden="true"></span>Technical report · December 2026</div>
+      <h1 id="hero-title">LeapWorld <em>1.0</em></h1>
+    </div>
+    <div class="hero-end">
+      <div class="hero-eyebrow"><span class="pulse-dot" aria-hidden="true"></span>Leap-WorldModel Team · LEAPMOTOR Inc.<span class="sep" aria-hidden="true"></span>Technical report · December 2026</div>
+      <h2 class="hero-end-title">LeapWorld <em>1.0</em></h2>
+      <div class="actions">
+        <a class="button primary" href="report/LeapWorld_submission.pdf" target="_blank" rel="noopener">Submission PDF <span aria-hidden="true">↓</span></a>
+        <button class="button" type="button" data-replay>Replay film</button>
       </div>
     </div>
-    <dl class="hero-meta">
-      <div><dt>7</dt><dd>synchronized cameras</dd></div>
-      <div><dt>1.8M</dt><dd>source clips</dd></div>
-      <div><dt>3</dt><dd>modules · rec / fm / sim</dd></div>
-    </dl>
   </div>
+  <button class="hero-skip" type="button">Skip intro →</button>
 </section>
-<dialog class="film-dialog" id="film-dialog" aria-label="LeapWorld 1.0 concept film">
-  <div class="film-dialog-head"><span>LeapWorld 1.0 · Film</span><button type="button" id="film-dialog-close" aria-label="Close film">Close ✕</button></div>
-  <video controls controlslist="nodownload noplaybackrate noremoteplayback" disablepictureinpicture playsinline preload="metadata" poster="assets/kepler-promo-poster.jpg">
-    <source src="kepler-promo-v20.mp4" type="video/mp4">
-  </video>
-</dialog>
 <section id="demos" class="showcase section" aria-labelledby="demos-title">
   <div class="wrap">
     <div class="chapter" data-reveal>
@@ -98,7 +88,7 @@
         </div>
         <div class="mapping-showcase">
           <div class="mapping-stage">
-            <video id="mapping-video" muted loop playsinline controls preload="metadata" poster="assets/mapping/50861406.jpg" controlslist="nodownload noplaybackrate noremoteplayback" disablepictureinpicture aria-label="Point-cloud mapping"></video>
+            <video id="mapping-video" muted loop playsinline preload="metadata" poster="assets/mapping/50861406.jpg" aria-label="Point-cloud mapping"></video>
             <span class="mapping-id" id="mapping-label">Case 01</span>
           </div>
           <div class="mapping-list" id="mapping-list" role="group" aria-label="Choose a mapping case"></div>
@@ -124,7 +114,6 @@
               <span class="rec-rule" aria-hidden="true"><b>↔</b></span>
               <input type="range" id="rec-split" min="0" max="100" value="50" aria-label="Drag to compare LeapRec and LeapFM">
             </div>
-            <div class="rec-transport"><button id="rec-play" type="button">Play</button><input type="range" id="rec-time" min="0" max="0" step="0.1" value="0" aria-label="Playback position"><output id="rec-clock">0.0 s</output></div>
           </div>
           <div class="rec-cams" role="group" aria-label="Camera views"></div>
         </div>
@@ -217,7 +206,6 @@
 <text class="node-sub" x="86" y="238">Generate 7 views</text>
 </g>
 </svg>
-        <button type="button" class="sim-replay">Trace one simulation step</button>
       </figure>
     </div>
   </div>
@@ -265,11 +253,6 @@
               <span id="se-camera-label">Front wide · FrontWide</span>
               <span id="se-timecode">00.0 / 09.0 s</span>
             </div>
-            <div class="se-transport">
-              <button type="button" id="se-play">Pause</button>
-              <input type="range" id="se-time" min="0" max="9" step="0.05" value="0" aria-label="Playback position">
-              <output id="se-clock">0.0 s</output>
-            </div>
             <div class="se-cams" role="group" aria-label="Camera views"></div>
             <p class="se-note">Compare the source observation and closed-loop simulation side by side. Select a camera to switch views; BEV and views stay synchronized.</p>
           </div>
@@ -316,11 +299,11 @@
           <div class="signal-pair">
             <figure class="signal-video">
               <figcaption>Original version</figcaption>
-              <div class="signal-stage"><video id="signal-film-origin" controls controlslist="nodownload noplaybackrate noremoteplayback" disablepictureinpicture muted loop playsinline preload="none" src="assets/signals/early-start/origin.mp4" poster="assets/signals/early-start/origin.jpg" aria-label="Original version · closed-loop traffic signal comparison"></video><i class="signal-focus" aria-hidden="true"></i></div>
+              <div class="signal-stage"><video id="signal-film-origin" muted loop playsinline preload="none" src="assets/signals/early-start/origin.mp4" poster="assets/signals/early-start/origin.jpg" aria-label="Original version · closed-loop traffic signal comparison"></video><i class="signal-focus" aria-hidden="true"></i></div>
             </figure>
             <figure class="signal-video">
               <figcaption>Closed-loop version</figcaption>
-              <div class="signal-stage"><video id="signal-film-loopsim" controls controlslist="nodownload noplaybackrate noremoteplayback" disablepictureinpicture muted loop playsinline preload="none" src="assets/signals/early-start/loopsim.mp4" poster="assets/signals/early-start/loopsim.jpg" aria-label="Closed-loop version · closed-loop traffic signal comparison"></video><i class="signal-focus" aria-hidden="true"></i></div>
+              <div class="signal-stage"><video id="signal-film-loopsim" muted loop playsinline preload="none" src="assets/signals/early-start/loopsim.mp4" poster="assets/signals/early-start/loopsim.jpg" aria-label="Closed-loop version · closed-loop traffic signal comparison"></video><i class="signal-focus" aria-hidden="true"></i></div>
             </figure>
           </div>
         </div>
@@ -363,7 +346,6 @@
   </div>
   <div class="result-cards" data-reveal>
     <article><strong>27.8<small> dB</small></strong><h3>LeapRec mean PSNR</h3><p>vs 21.95 dB for OmniRe · SSIM 0.83 · LPIPS 0.27</p></article>
-    <article><strong>+0.47<small> dB</small></strong><h3>Original-view references</h3><p>LeapFM PSNR gain at 50k training steps · SSIM +0.0094</p></article>
     <article><strong>95.7–100<small>%</small></strong><h3>CLIP top-1 weather match</h3><p>Every sunny, fog and snow frame · 95.7% of rain-edited frames</p></article>
     <article><strong>1.88<small> m</small></strong><h3>LeapSim mean ADE</h3><p>First 8 s · FDE 4.73 m · TRR@2 m 74.1%</p></article>
   </div>
@@ -516,7 +498,7 @@
   <a href="#top">Back to top ↑</a>
 </footer>
 <dialog id="figure-dialog"><div><b id="figure-title"></b><button type="button" id="dismiss">Close</button></div><img id="large-figure" alt=""></dialog>
-<script src="atlas.js"></script>
-<script src="training-loop.js?v=20261230c"></script>
+<script src="atlas.js?v=20261231q"></script>
+<script src="training-loop.js?v=20261231q"></script>
 </body>
 </html>

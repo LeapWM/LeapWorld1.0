@@ -3,13 +3,6 @@ window.leapworld = {
   // Path to the technical report (relative to the site root).
   reportUrl: "report/LeapWorld-1.0.pdf",
 
-  // Continuous hero film. starts holds the onset (seconds) of its three stages.
-  heroFilm: {
-    src: "kepler-promo-v20.mp4",
-    starts: [0, 5.8, 15.1],
-    caption: "真实采集 · 点云与高斯 · 驾驶视角"
-  },
-
   // Weather comparison grid: each row is a recorded case, each column a weather condition.
   weatherGrid: {
     base: "assets/weather",

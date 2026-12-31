@@ -1,4 +1,4 @@
-// Lightweight motion layer: scroll progress, section reveals, nav state, counters, hero spotlight.
+// Lightweight motion layer: scroll progress, section reveals, nav state, counters.
 (() => {
   const reduce = matchMedia("(prefers-reduced-motion: reduce)");
   const root = document.documentElement;
@@ -75,15 +75,5 @@
     counters.forEach(el => counterObserver.observe(el));
   } else {
     counters.forEach(countUp);
-  }
-
-  // Cursor spotlight over the hero
-  const masthead = document.querySelector(".masthead");
-  if (masthead && !reduce.matches) {
-    masthead.addEventListener("pointermove", event => {
-      const rect = masthead.getBoundingClientRect();
-      masthead.style.setProperty("--mx", `${(((event.clientX - rect.left) / rect.width) * 100).toFixed(1)}%`);
-      masthead.style.setProperty("--my", `${(((event.clientY - rect.top) / rect.height) * 100).toFixed(1)}%`);
-    });
   }
 })();
