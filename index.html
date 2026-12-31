@@ -31,17 +31,17 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400..700;1,400..600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <script>document.documentElement.classList.add("js");</script>
-<link rel="stylesheet" href="style.css?v=20261231q">
-<script src="language.js?v=20261231q"></script>
-<script src="content.js?v=20261231q" defer></script>
-<script src="reconstruction.js?v=20261231q" defer></script>
-<script src="simulation-media.js?v=20261231q" defer></script>
-<script src="signal-motion.js?v=20261231q" defer></script>
-<script src="signal-bev.js?v=20261231q" defer></script>
-<script src="scene-edit.js?v=20261231q" defer></script>
-<script src="site.js?v=20261231q" defer></script>
-<script src="hero.js?v=20261231q" defer></script>
-<script src="motion.js?v=20261231q" defer></script>
+<link rel="stylesheet" href="style.css?v=20261231w">
+<script src="language.js?v=20261231r"></script>
+<script src="content.js?v=20261231r" defer></script>
+<script src="reconstruction.js?v=20261231r" defer></script>
+<script src="simulation-media.js?v=20261231r" defer></script>
+<script src="signal-motion.js?v=20261231r" defer></script>
+<script src="signal-bev.js?v=20261231r" defer></script>
+<script src="scene-edit.js?v=20261231u" defer></script>
+<script src="site.js?v=20261231r" defer></script>
+<script src="hero.js?v=20261231v" defer></script>
+<script src="motion.js?v=20261231r" defer></script>
 </head>
 <body id="top" class="film-mode">
 <a class="skip" href="#main">Skip to content</a>
@@ -54,7 +54,7 @@
 <section class="masthead" aria-labelledby="hero-title" data-state="opening">
   <div class="cover has-video">
     <img class="cover-photo" src="assets/hero.jpg" alt="Concept illustration of a city road after rain, with buildings resolving into points.">
-    <video id="drive-video" src="kepler-promo-v20.mp4?v=20261231q" muted playsinline preload="auto" poster="assets/hero-film-poster.jpg" aria-hidden="true"></video>
+    <video id="drive-video" src="kepler-promo-v20.mp4?v=20261231u" muted playsinline preload="auto" poster="assets/hero-film-poster.jpg?v=20261231u" aria-hidden="true"></video>
     <div class="cover-shade"></div>
   </div>
   <div class="hero-curtain" aria-hidden="true"></div>
@@ -67,12 +67,15 @@
       <div class="hero-eyebrow"><span class="pulse-dot" aria-hidden="true"></span>Leap-WorldModel Team · LEAPMOTOR Inc.<span class="sep" aria-hidden="true"></span>Technical report · December 2026</div>
       <h2 class="hero-end-title">LeapWorld <em>1.0</em></h2>
       <div class="actions">
-        <a class="button primary" href="report/LeapWorld_submission.pdf" target="_blank" rel="noopener">Submission PDF <span aria-hidden="true">↓</span></a>
+        <a class="button primary" href="report/LeapWorld_submission.pdf" target="_blank" rel="noopener">Technical Report <span aria-hidden="true">↓</span></a>
         <button class="button" type="button" data-replay>Replay film</button>
       </div>
     </div>
   </div>
-  <button class="hero-skip" type="button">Skip intro →</button>
+  <div class="hero-corner">
+    <a href="report/LeapWorld_submission.pdf" target="_blank" rel="noopener">Technical Report <span aria-hidden="true">↓</span></a>
+    <button class="hero-skip" type="button">Skip intro →</button>
+  </div>
 </section>
 <section id="demos" class="showcase section" aria-labelledby="demos-title">
   <div class="wrap">
@@ -218,7 +221,7 @@
           <p>Edit scene elements on a recorded road, then let the policy drive through the edited scene in closed loop while BEV state and multi-view observations update together.</p>
         </div>
         <div class="se-status" aria-hidden="true">
-          <span class="se-sync"><i></i>10 Hz · BEV + 7V</span>
+          <span class="se-sync"><i></i>10 Hz · BEV + 6V</span>
           <span class="se-case-count"><b id="se-case-index">01</b><span>/ 04</span></span>
         </div>
       </header>
@@ -238,14 +241,10 @@
                   <span class="se-view-badge se-view-badge-origin">Origin</span>
                 </div>
               </figure>
-              <figure class="se-view se-view-loopsim" id="se-view-loopsim">
+              <figure class="se-view se-view-loopsim">
                 <div class="se-view-stage">
                   <video id="se-video-loopsim" muted playsinline loop preload="metadata" aria-label="Closed-loop simulation"></video>
                   <span class="se-view-badge se-view-badge-loop">Closed-loop</span>
-                  <div class="se-view-unavailable" hidden>
-                    <b>Origin observation only</b>
-                    <span>The rear view has no closed-loop simulation</span>
-                  </div>
                 </div>
               </figure>
             </div>
@@ -498,7 +497,7 @@
   <a href="#top">Back to top ↑</a>
 </footer>
 <dialog id="figure-dialog"><div><b id="figure-title"></b><button type="button" id="dismiss">Close</button></div><img id="large-figure" alt=""></dialog>
-<script src="atlas.js?v=20261231q"></script>
-<script src="training-loop.js?v=20261231q"></script>
+<script src="atlas.js?v=20261231r"></script>
+<script src="training-loop.js?v=20261231r"></script>
 </body>
 </html>

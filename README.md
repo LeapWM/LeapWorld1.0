@@ -5,7 +5,7 @@ Leap-WorldModel Team · LEAPMOTOR Inc. · 2026 年 12 月
 
 - 英文页：`index.html`
 - 中文页：`zh.html`
-- 技术报告：`report/LeapWorld-1.0.pdf`（对应 LeapWorld-1.0-v21.pdf）
+- 技术报告：`report/LeapWorld-1.0.pdf`；`report/LeapWorld_submission.pdf` 为稿件版
 
 ## 本地预览
 
@@ -26,7 +26,7 @@ python3 -m http.server 8000
 
 当前 `index.html` / `zh.html` 中的 canonical、`hreflang`、`og:*`、`twitter:*` 按 `https://leapwm.github.io/LeapWorld1.0/` 填写；如果最终仓库地址不同，需要整体替换这两份 HTML 中对应的 URL。
 
-仓库体积在 GitHub Pages 站点 1 GB 上限内，最大单文件为 `kepler-promo-v20.mp4`（41.7 MB），低于 GitHub 100 MB 的单文件上限，也低于会触发提示的 50 MB 阈值。
+仓库体积在 GitHub Pages 站点 1 GB 上限内，最大单文件为 `kepler-promo-v20.mp4`（44.5 MB），低于 GitHub 100 MB 的单文件上限，也低于会触发提示的 50 MB 阈值。
 
 ## 目录结构
 
@@ -35,11 +35,11 @@ python3 -m http.server 8000
 | `index.html` / `zh.html` | 英文 / 中文静态页面，内容保持一致 |
 | `style.css` | 全站样式 |
 | `language.js` | 动态文案的中英映射；切换语言时保留章节与展开状态 |
-| `content.js` | 报告地址、首屏短片、天气网格、建图序列等配置 |
-| `film.js` / `motion.js` / `site.js` | 首屏短片、滚动动效、天气网格与建图播放器 |
+| `content.js` | 报告地址、天气网格、建图序列等配置 |
+| `hero.js` / `motion.js` / `site.js` | 首屏短片循环、滚动动效、天气网格与建图播放器 |
 | `atlas.js` | 方法章节三个模块（LeapRec / LeapFM / LeapSim）的文字与图版切换 |
 | `reconstruction.js` | 七相机重建对比（LeapRec ↔ LeapFM 分割滑块） |
-| `scene-edit.js` | 场景编辑闭环（四个场景 × 七个相机，BEV 同步） |
+| `scene-edit.js` | 场景编辑闭环（四个场景 × 六个相机，BEV 同步） |
 | `simulation-media.js` / `signal-motion.js` / `signal-bev.js` | 信号灯闭环对比、同场景 BEV 示意 |
 | `training-loop.js` | 2.0 展望中的驾驶 / 训练双闭环动画 |
 | `assets/` | 图片、视频等静态资源 |
@@ -51,11 +51,11 @@ python3 -m http.server 8000
 - 动态中文文案（方法模块、短片字幕等）：修改 `atlas.js` 等脚本中的中文，并在 `language.js` 的 `translations` 中补充对应英文。
 - 报告地址：修改 `content.js` 中的 `reportUrl`，以及 `index.html` / `zh.html` 中 `#report-link` 的 `href`。
 - 演示素材：视频与封面放在 `assets/` 下。天气网格与建图序列在 `content.js` 的 `weatherGrid` / `mappingClips` 中配置；场景编辑的四个场景 ID、时长在 `scene-edit.js` 的 `DURATIONS` 中配置。
-- 首屏短片：`content.js` 中 `heroFilm.src` 为首屏循环短片，`starts` 为三个阶段切换的起始秒数。
+- 首屏短片：`kepler-promo-v20.mp4`（封面 `assets/hero-film-poster.jpg`），循环逻辑在 `hero.js`：片头标题卡 → 正片 → 自动循环；点击“跳过片头”或滚出视口后停在结束页。
 
 ## 技术图版
 
-`assets/` 下全部技术图版均取自技术报告 v21：`system.jpg`（图 1）、`data.jpg`（图 3）、`rec.jpg`（图 6）、`fm.jpg`（图 10）、`sim.jpg`（图 13）、`results-controls.jpg`（图 15）。定稿后可用同名高清图直接替换。
+`assets/` 下全部技术图版均取自技术报告：`system.jpg`（图 1）、`data.jpg`（图 3）、`rec.jpg`（图 6）、`fm.jpg`（图 10）、`sim.jpg`（图 13）、`results-controls.jpg`（图 15）。定稿后可用同名高清图直接替换。
 
 ## Language editions
 
@@ -63,9 +63,9 @@ Open `index.html` for English (the default) or `zh.html` for Chinese. Both editi
 
 Header and footer use the Leapmotor shield mark and wordmark lockup from the technical report (`figures/logo.pdf` mark + report header wordmark): `assets/leapmotor-light.png` on dark backgrounds and `assets/leapmotor-dark.png` in the footer. Favicons (`assets/leapmotor-tab.png/.ico`) are generated from the same mark.
 
-Third-party: Web fonts (Instrument Sans / Instrument Serif / JetBrains Mono) load from Google Fonts with local system fallbacks.
+Third-party: Instrument Sans and Instrument Serif load from Google Fonts; monospace text uses the system stack.
 
-If the hero video fails to load, `film.js` falls back to a still-image canvas animation driven by `assets/hero.jpg`, `assets/cloud.jpg` and `assets/splats.jpg`.
+If the hero video fails to load, `hero.js` stops the loop and rests on the end card.
 
 ## 视频素材
 

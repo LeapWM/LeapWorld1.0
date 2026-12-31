@@ -49,8 +49,8 @@ function buildWeatherGrid() {
 
     for (const column of weatherGridConfig.columns) {
       const td = document.createElement("td");
-      const poster = `${weatherGridConfig.base}/${caseId}/${column}.jpg`;
-      const src = `${weatherGridConfig.base}/${caseId}/${column}.mp4`;
+      const poster = `${weatherGridConfig.base}/${caseId}/${column}.jpg?v=20261231r`;
+      const src = `${weatherGridConfig.base}/${caseId}/${column}.mp4?v=20261231r`;
       const tile = document.createElement("div");
       tile.className = "weather-tile";
       const video = document.createElement("video");

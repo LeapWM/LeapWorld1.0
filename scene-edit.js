@@ -14,13 +14,8 @@
     { key: "FrontLeft", zh: "左前", en: "Front left" },
     { key: "FrontRight", zh: "右前", en: "Front right" },
     { key: "BackLeft", zh: "左后", en: "Rear left" },
-    { key: "Back", zh: "正后", en: "Rear" },
     { key: "BackRight", zh: "右后", en: "Rear right" },
   ];
-  // Closed-loop simulation is rendered for six cameras; the rear camera keeps the recording only.
-  const LOOPSIM_CAMS = new Set([
-    "FrontWide", "FrontNarrow", "FrontLeft", "FrontRight", "BackLeft", "BackRight",
-  ]);
   const DURATIONS = {
     "42618896": 9,
     "57807588": 15,
@@ -39,9 +34,7 @@
   const views = root.querySelector(".se-views");
   const camRail = root.querySelector(".se-cams");
   const originVideo = root.querySelector("#se-video-origin");
-  const loopView = root.querySelector("#se-view-loopsim");
   const loopVideo = root.querySelector("#se-video-loopsim");
-  const unavailable = root.querySelector(".se-view-unavailable");
   const bevVideo = root.querySelector("#se-video-bev");
   const bevStage = root.querySelector(".se-bev-stage");
   const timecode = root.querySelector("#se-timecode");
@@ -125,16 +118,12 @@
 
   /* ---------- source loading ---------- */
   function loadCurrent() {
-    const compare = LOOPSIM_CAMS.has(currentCam);
     const casePath = `${BASE}${currentCase}/`;
     const poster = `${casePath}posters/${currentCam}.jpg`;
 
     setSource(originVideo, `${casePath}origin/${currentCam}.mp4`, poster);
-    setSource(loopVideo, compare ? `${casePath}loopsim/${currentCam}.mp4` : null, compare ? poster : null);
+    setSource(loopVideo, `${casePath}loopsim/${currentCam}.mp4`, poster);
     setSource(bevVideo, `${casePath}bev.mp4`, `${casePath}bev.jpg`);
-
-    if (loopView) loopView.classList.toggle("is-unavailable", !compare);
-    if (unavailable) unavailable.hidden = compare;
 
     const duration = DURATIONS[currentCase] || 0;
     updateTimeUI(0, duration);
@@ -197,7 +186,7 @@
       const t = v.currentTime;
       const duration = v.duration || DURATIONS[currentCase] || 0;
 
-      if (loopVideo.readyState >= 2 && loopVideo.getAttribute("src") && !loopView.classList.contains("is-unavailable")) {
+      if (loopVideo.readyState >= 2 && loopVideo.getAttribute("src")) {
         if (Math.abs(loopVideo.currentTime - t) > 0.08) loopVideo.currentTime = t;
       }
       if (bevVideo.readyState >= 2 && Number.isFinite(bevVideo.duration) && bevVideo.duration > 0) {

@@ -1,4 +1,4 @@
-/* Hero film stage: opening title card → film plays → end card */
+/* Hero film stage: opening title card → film plays → loops (end card on skip / off-screen) */
 (() => {
   const masthead = document.querySelector(".masthead");
   const video = document.querySelector("#drive-video");
@@ -9,12 +9,19 @@
   const replayButton = masthead.querySelector("[data-replay]");
   let state = masthead.dataset.state || "end";
   let timers = [];
+  let visible = true;
+  // "Skip intro" ends the loop for the rest of the visit.
+  let stopped = false;
 
   const after = (ms, fn) => timers.push(setTimeout(fn, ms));
   const clearTimers = () => {
     timers.forEach(clearTimeout);
     timers = [];
   };
+  // Loop right away once the stage rests on the end card while still in view.
+  function loopIfIdle() {
+    if (state === "end" && !reduceMotion && !stopped && visible) startOpening();
+  }
 
   function setState(next) {
     state = next;
@@ -41,6 +48,7 @@
     clearTimers();
     video.pause();
     setState("end");
+    loopIfIdle();
   }
 
   function startOpening() {
@@ -55,13 +63,20 @@
 
   video.addEventListener("ended", () => {
     if (state !== "playing") return;
-    // Hold the film's own end frame for a beat before the end card fades in.
+    // Hold the film's own end frame for a beat, then finish.
     clearTimers();
     after(1600, finishFilm);
   });
 
+  video.addEventListener("error", () => {
+    // The film cannot load: stop looping and rest on the end card.
+    stopped = true;
+    if (state === "opening" || state === "playing") finishFilm();
+  });
+
   if (skipButton) {
     skipButton.addEventListener("click", () => {
+      stopped = true;
       if (state === "opening" || state === "playing") finishFilm();
     });
   }
@@ -73,7 +88,13 @@
 
   if ("IntersectionObserver" in window) {
     new IntersectionObserver(([entry]) => {
-      if (!entry.isIntersecting && (state === "opening" || state === "playing")) finishFilm();
+      visible = entry.isIntersecting;
+      if (!visible) {
+        if (state === "opening" || state === "playing") finishFilm();
+      } else {
+        // Back in view: loop right away.
+        loopIfIdle();
+      }
     }, { threshold: 0.15 }).observe(masthead);
   }
 

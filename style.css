@@ -1,10 +1,9 @@
 :root{
-  --bg:#f5f5f1;--surface:#ffffff;--surface-soft:#eceee8;
-  --ink:#0a1310;--ink-2:#1a2722;--muted:#5b6863;
+  --bg:#f5f5f1;--surface:#ffffff;
+  --ink:#0a1310;--muted:#5b6863;
   --line:rgba(10,19,16,.10);--line-2:rgba(10,19,16,.18);
-  --dark:#060d0b;--dark-2:#0b1713;--dark-line:rgba(235,247,239,.13);
-  --light:#eef5ef;--light-muted:#9fb1a8;
-  --lime:#c4f36b;--lime-soft:#dbf9a6;--green:#1b6a4b;--cyan:#7be0d6;
+  --dark:#060d0b;--dark-line:rgba(235,247,239,.13);
+  --lime:#c4f36b;--green:#1b6a4b;--cyan:#7be0d6;
   --sans:"Instrument Sans","Inter","Helvetica Neue",-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
   --serif:"Instrument Serif","Iowan Old Style","Palatino Linotype",Georgia,"Songti SC",serif;
   --mono:"JetBrains Mono",ui-monospace,"SF Mono",Menlo,monospace;
@@ -265,14 +264,6 @@ html.js [data-reveal].is-in{opacity:1;transform:none;filter:none}
 .se-view-badge::before{content:"";width:5px;height:5px;border-radius:50%;background:#dbe8e0;flex:none}
 .se-view-badge-loop{border-color:rgba(196,243,107,.35);color:var(--lime)}
 .se-view-badge-loop::before{background:var(--lime)}
-.se-view-unavailable{position:absolute;inset:0;z-index:4;display:grid;place-content:center;gap:.4rem;padding:1rem;
-  text-align:center;color:#9fb3a8;line-height:1.5;
-  background:radial-gradient(60% 70% at 50% 45%,rgba(41,80,64,.26),transparent 70%),
-    repeating-linear-gradient(135deg,rgba(255,255,255,.03) 0 1px,transparent 1px 12px),#07110e}
-.se-view-unavailable b{color:#dcebe2;font:600 .82rem/1.35 var(--sans)}
-.se-view-unavailable span{color:#8fa49a;font-size:.68rem}
-.se-view-loopsim.is-unavailable .se-view-stage video,
-.se-view-loopsim.is-unavailable .se-view-badge{display:none}
 .se-views-meta{display:flex;justify-content:space-between;align-items:center;gap:1rem;margin-top:0;padding:0 .15rem;
   color:#9fb3a8;font:500 .64rem/1.35 var(--mono);letter-spacing:.05em;text-transform:uppercase}
 .se-views-meta span:first-child{color:#dcebe2}
@@ -670,10 +661,10 @@ dialog img{display:block;width:100%;max-height:78svh;object-fit:contain;border-r
 
 /* ---------- Clean pass: sans + one accent, flat surfaces, tighter type ---------- */
 :root{
-  --bg:#fafaf8;--surface:#ffffff;--surface-soft:#f1f1ee;
-  --ink:#101614;--ink-2:#1c2320;--muted:#5f6662;
+  --bg:#fafaf8;--surface:#ffffff;
+  --ink:#101614;--muted:#5f6662;
   --line:rgba(16,22,20,.10);--line-2:rgba(16,22,20,.20);
-  --dark:#0d1412;--dark-2:#111917;--dark-line:rgba(255,255,255,.12);
+  --dark:#0d1412;--dark-line:rgba(255,255,255,.12);
   --accent:#1b6a4b;
   --mono:var(--sans);
   --radius:14px;
@@ -774,8 +765,6 @@ html.js [data-reveal]{transform:translateY(14px);filter:none;
 .se-view-badge{border-radius:6px;font:600 .68rem/1 var(--sans);letter-spacing:0}
 .se-view-badge-loop{border-color:rgba(255,255,255,.32);color:#fff}
 .se-view-badge-loop::before{background:#fff}
-.se-view-unavailable{background:#0c1311}
-.se-view-unavailable span{font-size:.72rem}
 .se-views-meta{font:500 .74rem/1.35 var(--sans);letter-spacing:0;text-transform:none}
 .se-cams button{border-radius:8px;border-color:rgba(255,255,255,.14)}
 .se-cams button:hover{transform:none;border-color:rgba(255,255,255,.4)}
@@ -891,18 +880,20 @@ body.film-mode .top{opacity:0;pointer-events:none}
 .hero-end .actions{justify-content:center;margin-top:2.4rem}
 .hero-end .button:not(.primary){background:transparent;border-color:rgba(255,255,255,.32);color:#fff}
 .hero-end .button:not(.primary):hover{border-color:#fff}
-.hero-skip{position:absolute;right:max(5.5%,calc((100% - 1240px)/2));bottom:2rem;z-index:5;padding:.5rem 1.1rem;border-radius:999px;
-  border:1px solid rgba(255,255,255,.24);background:rgba(6,13,11,.5);backdrop-filter:blur(8px);color:#e8f0ea;font-size:.8rem;cursor:pointer;
-  opacity:0;visibility:hidden;transition:opacity .4s var(--ease),visibility 0s .4s,border-color .2s}
-.masthead[data-state="opening"] .hero-skip,.masthead[data-state="playing"] .hero-skip{opacity:.8;visibility:visible;
-  transition:opacity .4s var(--ease) .8s,visibility 0s,border-color .2s}
-.hero-skip:hover{opacity:1;border-color:#fff}
+.hero-corner{position:absolute;right:max(5.5%,calc((100% - 1240px)/2));bottom:2rem;z-index:5;display:flex;align-items:center;gap:.6rem;
+  opacity:0;visibility:hidden;transition:opacity .4s var(--ease),visibility 0s .4s}
+.masthead[data-state="opening"] .hero-corner,.masthead[data-state="playing"] .hero-corner{opacity:.85;visibility:visible;
+  transition:opacity .4s var(--ease) .8s,visibility 0s}
+.hero-corner a,.hero-corner button{padding:.5rem 1.1rem;border-radius:999px;border:1px solid rgba(255,255,255,.24);
+  background:rgba(6,13,11,.5);backdrop-filter:blur(8px);color:#e8f0ea;font-size:.8rem;line-height:1.2;cursor:pointer;
+  text-decoration:none;white-space:nowrap;transition:border-color .2s,color .2s}
+.hero-corner a:hover,.hero-corner button:hover{border-color:#fff;color:#fff}
 @media(prefers-reduced-motion:no-preference){
   .masthead[data-state="opening"] .hero-open .hero-eyebrow{animation:heroLineIn 1.4s var(--ease) .3s backwards}
   .masthead[data-state="opening"] .hero-open h1{animation:heroTitleIn 2.8s var(--ease) .6s backwards}
 }
 @media(max-width:640px){
-  .hero-skip{right:1rem;bottom:1rem}
+  .hero-corner{right:1rem;bottom:1rem;gap:.5rem}
   .hero-end .actions{margin-top:1.8rem}
 }
 
@@ -910,9 +901,9 @@ body.film-mode .top{opacity:0;pointer-events:none}
 @media(prefers-reduced-motion:reduce){
   .masthead[data-state="opening"] .hero-open{opacity:0;visibility:hidden}
   .masthead[data-state="opening"] .hero-end{opacity:1;visibility:visible;transition:none}
-  .masthead[data-state="opening"] .hero-skip{display:none}
+  .masthead[data-state="opening"] .hero-corner{display:none}
 }
 html:not(.js) .masthead[data-state="opening"] .hero-open{opacity:0;visibility:hidden}
 html:not(.js) .masthead[data-state="opening"] .hero-end{opacity:1;visibility:visible;transition:none}
-html:not(.js) .masthead[data-state="opening"] .hero-skip{display:none}
+html:not(.js) .masthead[data-state="opening"] .hero-corner{display:none}
 html:not(.js) body.film-mode .top{opacity:1;pointer-events:auto}
