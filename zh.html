@@ -31,15 +31,15 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400..700;1,400..600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <script>document.documentElement.classList.add("js");</script>
-<link rel="stylesheet" href="style.css?v=20261231w-se3">
-<script src="language.js?v=20261231r"></script>
-<script src="content.js?v=20261231r" defer></script>
+<link rel="stylesheet" href="style.css?v=submission31-mobile1">
+<script src="language.js?v=submission31-mobile1"></script>
+<script src="content.js?v=submission31-mobile1" defer></script>
 <script src="reconstruction.js?v=20261231r" defer></script>
 <script src="simulation-media.js?v=20261231r" defer></script>
 <script src="signal-motion.js?v=20261231r" defer></script>
 <script src="signal-bev.js?v=20261231r" defer></script>
 <script src="scene-edit.js?v=20261231u" defer></script>
-<script src="site.js?v=20261231r" defer></script>
+<script src="site.js?v=submission31-mobile1" defer></script>
 <script src="hero.js?v=20261231v" defer></script>
 <script src="motion.js?v=20261231r" defer></script>
 </head>
@@ -129,16 +129,16 @@
   <div class="wrap">
     <div class="chapter" data-reveal>
       <div><span class="eyebrow">02 · 天气控制</span><h2 id="weather-title">同一场景，多种天气</h2></div>
-      <p>每行对应一段真实路测场景，每列对应一种天气条件。所有场景同步播放，便于直接对比。</p>
+      <p>对照同一相机轨迹下的原始实拍与四种天气编辑结果。</p>
     </div>
     <div class="gallery" data-reveal style="--d:100ms">
       <section class="weather" aria-label="天气对比网格">
         <div class="weather-head">
           <div>
             <span class="weather-kicker">LeapFM · 可控天气</span>
-            <h3>12 个场景 × 5 种天气</h3>
+            <h3>12 个场景 · 原片与 4 种天气编辑</h3>
           </div>
-          <p>同一段道路、机位与时刻，分别生成原始、晴天、雨天、雾天与雪天。</p>
+          <p>晴、雨、雾、雪四种编辑保持相同的场景布局与时间轴。</p>
         </div>
         <div class="weather-scroll" id="weather-grid" role="region" aria-label="按天气条件排列的场景" tabindex="0"></div>
       </section>
@@ -328,13 +328,13 @@
       <div><span class="eyebrow">05 · 数据</span><h2>一次采集，三类监督</h2></div>
       <p>真实车队记录提供驾驶外观；CARLA-UE5 提供几何、密集标注与行为分支；单视角游戏画面用于前馈几何学习。</p>
     </div>
-    <small data-reveal>数据规模 · 技术报告</small>
+    <small data-reveal>数据规模 · 技术报告图 4</small>
     <div class="numbers">
       <div><strong><span class="num" data-count="180" data-decimals="0">180</span><span class="unit">万</span></strong><p>三类来源的原始片段</p></div>
       <div><strong><span class="num" data-count="155.5" data-decimals="1">155.5</span><span class="unit">万</span></strong><p>通过质量筛选的片段</p></div>
-      <div><strong><span class="num" data-count="140" data-decimals="0">140</span><span class="unit">万</span></strong><p>训练片段 · 约 11,660 小时</p></div>
+      <div><strong><span class="num" data-count="127.2" data-decimals="1">127.2</span><span class="unit">万</span></strong><p>训练片段（估算）</p></div>
     </div>
-    <details><summary>查看数据划分与训练采样</summary><p>LeapData 提供约 100 万段 30 秒真实车队片段，来自四路前向与三路后向相机；CARLA-UE5 提供 75 万段仿真片段，含密集深度、语义与实例标注、3D 跟踪框、矢量地图、信号状态与自车位姿；5 万段单视角游戏画面用于训练前馈几何模型。每个片段时长 30 秒，10 Hz 采样。训练、验证和测试集按母场景以 90% / 5% / 5% 划分，轨迹分支、重建资产和天气变体随母场景进入同一集合。第 1–2 阶段 85% 抽样自 LeapData、15% 来自 CARLA；第 3 阶段、多条件后训练与少步蒸馏仅使用 LeapData。过采样前，常规驾驶占训练片段的 85%，碰撞占 0.5%；稀有天气、夜间驾驶与低频交互的采样频率是常规样本的 3–5 倍。</p><button class="textlink" data-figure="data">查看数据流程图</button></details>
+    <details><summary>查看数据划分与训练采样</summary><p>LeapData 提供约 100 万段 30 秒真实车队片段，来自四路前向与三路后向相机；CARLA-UE5 提供 75 万段仿真片段，含密集深度、语义与实例标注、3D 跟踪框、矢量地图、信号状态与自车位姿；5 万段单视角游戏画面用于训练前馈几何模型。每个片段时长 30 秒，10 Hz 采样。训练、评估和测试集按母场景以 9∶1∶1 为目标划分，评估集和测试集各约 14.1 万段。轨迹分支、重建资产和天气变体随母场景进入同一集合。第 1–2 阶段 85% 抽样自 LeapData、15% 来自 CARLA；第 3 阶段、多条件后训练与少步蒸馏仅使用 LeapData。过采样前，常规驾驶占训练片段的 85%，碰撞占 0.5%；稀有天气、夜间驾驶与低频交互的采样频率是常规样本的 3–5 倍。</p><button class="textlink" data-figure="data">查看数据流程图</button></details>
   </div>
 </section>
 <section class="section wrap" id="evaluation">
@@ -370,7 +370,7 @@
       <p class="result-note">每个距离区间各自定义有效深度观测；整体值在完整距离范围内单独计算，而非三个区间均值的平均。</p>
     </article>
     <article class="result-card" data-reveal style="--d:80ms">
-      <header><span>6.2</span><h3>参考帧与天气控制</h3></header>
+      <header><span>6.2</span><h3>参考帧与场景编辑</h3></header>
       <p>在 5 万训练步时，加入原视角参考帧使 LeapFM 的 PSNR 较无参考帧的基座模型提升 0.47 dB，SSIM 提升 0.0094。</p>
       <div class="table-scroll"><table class="eval-table result-table">
         <thead><tr><th scope="col">天气</th><th scope="col">CLIP top-1 (%) ↑</th><th scope="col">CLIP 相似度 ↑</th><th scope="col">内容相似度 ↑</th><th scope="col">时序相似度 ↑</th></tr></thead>
@@ -485,8 +485,8 @@
 </section>
 <section id="release" class="release" aria-labelledby="release-title">
   <div class="wrap release-inner" data-reveal>
-    <div><span class="eyebrow">报告</span><h2 id="release-title">技术报告</h2><p>LeapWorld 1.0：重建场景中的交互式驾驶世界模型（A World Model for Interactive Driving in Reconstructed Scenes）。2026 年 12 月 · 32 页，PDF。</p></div>
-    <a class="button" id="report-link" href="report/LeapWorld-1.0.pdf" target="_blank" rel="noopener">阅读技术报告（PDF） <span aria-hidden="true">↓</span></a>
+    <div><span class="eyebrow">报告</span><h2 id="release-title">技术报告</h2><p>LeapWorld 1.0：重建场景中的交互式驾驶世界模型（A World Model for Interactive Driving in Reconstructed Scenes）。2026 年 12 月 · 31 页，PDF。</p></div>
+    <a class="button" id="report-link" href="report/LeapWorld_submission.pdf" target="_blank" rel="noopener">阅读技术报告（PDF） <span aria-hidden="true">↓</span></a>
   </div>
 </section>
 </main>
@@ -496,7 +496,7 @@
   <a href="#top">返回顶部 ↑</a>
 </footer>
 <dialog id="figure-dialog"><div><b id="figure-title"></b><button type="button" id="dismiss">关闭</button></div><img id="large-figure" alt=""></dialog>
-<script src="atlas.js?v=20261231r"></script>
+<script src="atlas.js?v=submission31-mobile1"></script>
 <script src="training-loop.js?v=20261231r"></script>
 </body>
 </html>

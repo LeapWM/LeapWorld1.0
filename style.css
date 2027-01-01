@@ -909,3 +909,27 @@ html:not(.js) .masthead[data-state="opening"] .hero-open{opacity:0;visibility:hi
 html:not(.js) .masthead[data-state="opening"] .hero-end{opacity:1;visibility:visible;transition:none}
 html:not(.js) .masthead[data-state="opening"] .hero-corner{display:none}
 html:not(.js) body.film-mode .top{opacity:1;pointer-events:auto}
+
+/* Full-frame weather playback and compact navigation. */
+.weather-tile video{object-fit:contain;position:absolute;inset:0}
+.weather-table[hidden],.weather-mobile[hidden]{display:none}
+@media(max-width:980px){
+  .weather{padding:.8rem}
+  .weather-scroll{max-height:none;overflow:visible;background:transparent;border:none}
+  .weather-mobile select{width:100%;min-height:44px;font:500 1rem var(--sans);padding:0 .7rem;border:1px solid var(--line);border-radius:8px;background:white;color:#14251e}
+  .weather-mobile>div{display:flex;gap:2px;margin:.55rem 0;background:#edf1ee;border-radius:8px;padding:3px}
+  .weather-mobile button{flex:1 1 auto;font:600 clamp(.68rem,3vw,.9rem) var(--sans);padding:0 2px;min-height:44px;border:0;background:transparent;color:#35473f;border-radius:6px}
+  .weather-mobile button[aria-pressed=true]{background:#132b22;color:#cff78f}
+  .weather-mobile video{display:block;width:100%;height:auto;object-fit:contain;background:#07110e;border-radius:8px}
+  .weather-mobile video:not([src]){aspect-ratio:16/9}
+}
+@media(max-width:640px){
+  #drive-video{object-fit:contain}
+  .top nav{display:flex;position:absolute;top:100%;left:0;right:0;background:#091511;padding:0 5%;gap:1.25rem;overflow-x:auto}
+  .top nav a{display:flex;align-items:center;min-height:42px}
+  html{scroll-padding-top:108px}
+  .wrap{width:92%}
+  .hero-eyebrow{flex-wrap:wrap;line-height:1.5}
+  .hero-corner{max-width:calc(100% - 2rem);flex-wrap:wrap}
+  .hero-corner a,.hero-corner button{font-size:.75rem;padding:.6rem .7rem}
+}

@@ -1,7 +1,7 @@
 // Site content that is shared by the English and Chinese editions.
 window.leapworld = {
   // Path to the technical report (relative to the site root).
-  reportUrl: "report/LeapWorld-1.0.pdf",
+  reportUrl: "report/LeapWorld_submission.pdf",
 
   // Weather comparison grid: each row is a recorded case, each column a weather condition.
   weatherGrid: {

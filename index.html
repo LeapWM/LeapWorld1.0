@@ -31,15 +31,15 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:ital,wght@0,400..700;1,400..600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
 <script>document.documentElement.classList.add("js");</script>
-<link rel="stylesheet" href="style.css?v=20261231w-se3">
-<script src="language.js?v=20261231r"></script>
-<script src="content.js?v=20261231r" defer></script>
+<link rel="stylesheet" href="style.css?v=submission31-mobile1">
+<script src="language.js?v=submission31-mobile1"></script>
+<script src="content.js?v=submission31-mobile1" defer></script>
 <script src="reconstruction.js?v=20261231r" defer></script>
 <script src="simulation-media.js?v=20261231r" defer></script>
 <script src="signal-motion.js?v=20261231r" defer></script>
 <script src="signal-bev.js?v=20261231r" defer></script>
 <script src="scene-edit.js?v=20261231u" defer></script>
-<script src="site.js?v=20261231r" defer></script>
+<script src="site.js?v=submission31-mobile1" defer></script>
 <script src="hero.js?v=20261231v" defer></script>
 <script src="motion.js?v=20261231r" defer></script>
 </head>
@@ -129,16 +129,16 @@
   <div class="wrap">
     <div class="chapter" data-reveal>
       <div><span class="eyebrow">02 · Weather control</span><h2 id="weather-title">One scene, every weather</h2></div>
-      <p>Each row is a recorded driving case; each column applies a different weather condition. All clips play together for direct comparison.</p>
+      <p>Compare the original recording with four weather edits along the same camera path.</p>
     </div>
     <div class="gallery" data-reveal style="--d:100ms">
       <section class="weather" aria-label="Weather comparison grid">
         <div class="weather-head">
           <div>
             <span class="weather-kicker">LeapFM · Controllable weather</span>
-            <h3>12 cases × 5 weather conditions</h3>
+            <h3>12 scenes · Original + 4 edits</h3>
           </div>
-          <p>Original, sunny, rain, fog and snow are generated for the same recorded scene, camera route and timing.</p>
+          <p>Sunny, rain, fog and snow edits share the same scene layout and timing.</p>
         </div>
         <div class="weather-scroll" id="weather-grid" role="region" aria-label="Cases by weather condition" tabindex="0"></div>
       </section>
@@ -328,13 +328,13 @@
       <div><span class="eyebrow">05 · Data</span><h2>Three sources of supervision</h2></div>
       <p>Fleet recordings capture real driving appearance. CARLA on Unreal Engine 5 supplies geometry, dense labels and alternative behaviors. Single-view game footage supports feedforward geometry learning.</p>
     </div>
-    <small data-reveal>Dataset counts · Technical report</small>
+    <small data-reveal>Dataset counts · Report Fig. 4</small>
     <div class="numbers">
       <div><strong><span class="num" data-count="1.80" data-decimals="2">1.80</span><span class="unit">M</span></strong><p>Source clips across three collections</p></div>
       <div><strong><span class="num" data-count="1.555" data-decimals="3">1.555</span><span class="unit">M</span></strong><p>Clips retained after quality checks</p></div>
-      <div><strong><span class="num" data-count="1.40" data-decimals="2">1.40</span><span class="unit">M</span></strong><p>Training clips · about 11,660 hours</p></div>
+      <div><strong><span class="num" data-count="1.272" data-decimals="3">1.272</span><span class="unit">M</span></strong><p>Estimated training clips</p></div>
     </div>
-    <details><summary>Dataset splits and sampling</summary><p>LeapData contributes about one million 30 s fleet clips from seven cameras, four facing forward and three facing backward. CARLA-UE5 adds 750,000 simulated clips with dense depth, semantic and instance labels, tracked 3D boxes, vector maps, signal states and ego poses; 50,000 single-view clips from game footage train the feedforward geometry model. Every clip covers 30 s at 10 Hz. Training, validation and test sets use a 90/5/5 split by parent scene, and each scene's trajectory branches, reconstructions and weather variants stay in the same split. Stages 1–2 draw 85% of samples from LeapData and 15% from CARLA; stage 3, multi-condition post-training and few-step distillation use LeapData only. Before oversampling, routine driving accounts for 85% of training clips and collisions for 0.5%; rare weather, nighttime driving and infrequent interactions are sampled 3–5 times as often as routine examples.</p><button class="textlink" data-figure="data">View data pipeline</button></details>
+    <details><summary>Dataset splits and sampling</summary><p>LeapData contributes about one million 30 s fleet clips from seven cameras, four facing forward and three facing backward. CARLA-UE5 adds 750,000 simulated clips with dense depth, semantic and instance labels, tracked 3D boxes, vector maps, signal states and ego poses; 50,000 single-view clips from game footage train the feedforward geometry model. Every clip covers 30 s at 10 Hz. The target split by parent scene is 9:1:1 for training, evaluation and testing (about 141,000 clips each for evaluation and testing). Each scene's trajectory branches, reconstructions and weather variants stay in the same split. Stages 1–2 draw 85% of samples from LeapData and 15% from CARLA; stage 3, multi-condition post-training and few-step distillation use LeapData only. Before oversampling, routine driving accounts for 85% of training clips and collisions for 0.5%; rare weather, nighttime driving and infrequent interactions are sampled 3–5 times as often as routine examples.</p><button class="textlink" data-figure="data">View data pipeline</button></details>
   </div>
 </section>
 <section class="section wrap" id="evaluation">
@@ -370,7 +370,7 @@
       <p class="result-note">Each distance bin defines its own valid depth observations. Overall is computed over the full range, separately from the three bin means.</p>
     </article>
     <article class="result-card" data-reveal style="--d:80ms">
-      <header><span>6.2</span><h3>Reference frames and weather control</h3></header>
+      <header><span>6.2</span><h3>Reference frames and scene edits</h3></header>
       <p>At 50k training steps, adding original-view reference frames raises LeapFM PSNR by 0.47 dB and SSIM by 0.0094 over the base model trained without them.</p>
       <div class="table-scroll"><table class="eval-table result-table">
         <thead><tr><th scope="col">Weather</th><th scope="col">CLIP top-1 (%) ↑</th><th scope="col">CLIP sim. ↑</th><th scope="col">Content sim. ↑</th><th scope="col">Temporal sim. ↑</th></tr></thead>
@@ -485,8 +485,8 @@
 </section>
 <section id="release" class="release" aria-labelledby="release-title">
   <div class="wrap release-inner" data-reveal>
-    <div><span class="eyebrow">Report</span><h2 id="release-title">Technical report</h2><p>LeapWorld 1.0: A World Model for Interactive Driving in Reconstructed Scenes. December 2026 · 32 pages, PDF.</p></div>
-    <a class="button" id="report-link" href="report/LeapWorld-1.0.pdf" target="_blank" rel="noopener">Read the technical report (PDF) <span aria-hidden="true">↓</span></a>
+    <div><span class="eyebrow">Report</span><h2 id="release-title">Technical report</h2><p>LeapWorld 1.0: A World Model for Interactive Driving in Reconstructed Scenes. December 2026 · 31 pages, PDF.</p></div>
+    <a class="button" id="report-link" href="report/LeapWorld_submission.pdf" target="_blank" rel="noopener">Read the technical report (PDF) <span aria-hidden="true">↓</span></a>
   </div>
 </section>
 </main>
@@ -496,7 +496,7 @@
   <a href="#top">Back to top ↑</a>
 </footer>
 <dialog id="figure-dialog"><div><b id="figure-title"></b><button type="button" id="dismiss">Close</button></div><img id="large-figure" alt=""></dialog>
-<script src="atlas.js?v=20261231r"></script>
+<script src="atlas.js?v=submission31-mobile1"></script>
 <script src="training-loop.js?v=20261231r"></script>
 </body>
 </html>

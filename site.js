@@ -71,22 +71,65 @@ function buildWeatherGrid() {
   table.append(tbody);
   grid.append(table);
 
-  const startAll = () => grid.querySelectorAll("video").forEach(video => {
-    if (!video.getAttribute("src")) video.src = video.dataset.src;
-    video.play().catch(() => {});
-  });
-  const target = document.querySelector("#weather") || grid;
-  if ("IntersectionObserver" in window) {
-    const observer = new IntersectionObserver(entries => {
-      if (entries.some(entry => entry.isIntersecting)) {
-        observer.disconnect();
-        startAll();
-      }
-    }, { threshold: 0.02 });
-    observer.observe(target);
-  } else {
-    startAll();
+  // Reuse one inline player on narrow screens instead of decoding the full grid.
+  const compact = matchMedia("(max-width: 980px)");
+  const mobile = document.createElement("div");
+  mobile.className = "weather-mobile";
+  const scene = document.createElement("select");
+  scene.setAttribute("aria-label", labels.case);
+  weatherGridConfig.cases.forEach((id, i) => scene.add(new Option(labels.case + " " + String(i + 1).padStart(2, "0"), id)));
+  const options = document.createElement("div");
+  const player = document.createElement("video");
+  player.controls = player.loop = player.muted = player.playsInline = true;
+  player.preload = "none";
+  mobile.append(scene, options, player);
+  grid.append(mobile);
+  let column = 0;
+  let visible = false;
+  function update() {
+    const tile = tbody.rows[scene.selectedIndex].cells[column + 1].querySelector("video");
+    player.poster = tile.poster;
+    player.setAttribute("aria-label", scene.selectedOptions[0].text + " · " + labels[weatherGridConfig.columns[column]]);
+    Array.from(options.children).forEach((button, i) => button.setAttribute("aria-pressed", String(i === column)));
+    if (compact.matches && visible) {
+      player.src = tile.dataset.src;
+      player.play().catch(() => {});
+    }
   }
+  weatherGridConfig.columns.forEach((key, i) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.textContent = labels[key];
+    button.onclick = () => { column = i; update(); };
+    options.append(button);
+  });
+  scene.onchange = update;
+  function layout() {
+    table.hidden = compact.matches;
+    mobile.hidden = !compact.matches;
+    player.pause();
+    if (compact.matches) update();
+    else if (player.hasAttribute("src")) {
+      player.removeAttribute("src");
+      player.load();
+    }
+  }
+  compact.addEventListener("change", layout);
+  layout();
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      const video = entry.target;
+      if (video === player) {
+        visible = entry.isIntersecting;
+        if (visible && compact.matches) update();
+        else player.pause();
+      } else if (entry.isIntersecting && !compact.matches) {
+        if (!video.hasAttribute("src")) video.src = video.dataset.src;
+        video.play().catch(() => {});
+      } else video.pause();
+    }
+  });
+  grid.querySelectorAll("video").forEach(video => observer.observe(video));
 }
 
 // Feedforward point-cloud mapping clips: featured player with a thumbnail strip.

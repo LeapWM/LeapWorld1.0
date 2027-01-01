@@ -5,7 +5,7 @@ Leap-WorldModel Team · LEAPMOTOR Inc. · 2026 年 12 月
 
 - 英文页：`index.html`
 - 中文页：`zh.html`
-- 技术报告：`report/LeapWorld-1.0.pdf`；`report/LeapWorld_submission.pdf` 为稿件版
+- 技术报告：`report/LeapWorld_submission.pdf`（31 页）
 
 ## 本地预览
 
@@ -55,7 +55,7 @@ python3 -m http.server 8000
 
 ## 技术图版
 
-`assets/` 下全部技术图版均取自技术报告：`system.jpg`（图 1）、`data.jpg`（图 3）、`rec.jpg`（图 6）、`fm.jpg`（图 10）、`sim.jpg`（图 13）、`results-controls.jpg`（图 15）。定稿后可用同名高清图直接替换。
+`assets/` 下全部技术图版均取自技术报告：`system.jpg`（图 1）、`data.jpg`（图 2）、`rec.jpg`（图 5）、`fm.jpg`（图 8）、`sim.jpg`（图 11）、`results-controls.jpg`（图 13）。定稿后可用同名高清图直接替换。
 
 ## Language editions
 

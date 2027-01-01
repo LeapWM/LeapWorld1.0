@@ -2,7 +2,7 @@ const modules = {
   rec: {
     heading: "在新位置查询同一个场景", figure: "LeapRec 场景拟合与渲染",
     body: "标定相机、稀疏激光雷达和车辆位姿共同确定尺度。LeapRec 融合相邻帧深度（前后各 5 帧，约需 0.5 s 前瞻），反投影得到静态点云，再为每个场景拟合六类可编辑组件。",
-    steps: [["分组件表示","背景、路面、刚体、可变形参与者、阴影与天穹六类组件分别建模。参与者与其阴影拥有独立位姿，移动目标时道路几何保持不变。"],["三阶段逐场景拟合","先优化背景与天穹（第 1–70 轮），再拟合路面、参与者与阴影（71–210 轮），最后联合细化（211–250 轮）；渲染分辨率依次为 1/8、1/4 与 1/2。"],["目标视角输出","在给定相机位姿和时刻渲染 RGB 参考与支撑掩码，供 LeapFM 使用。"]]
+    steps: [["分组件表示","背景、路面、刚体、可变形参与者、阴影与天穹六类组件分别建模。参与者与其阴影拥有独立位姿，移动目标时道路几何保持不变。"],["三阶段逐场景拟合","先优化背景与天穹（第 1–70 轮），再拟合路面、参与者与阴影（71–210 轮），最后联合细化（211–250 轮）。渲染分辨率另按轮次调整，第 1–7 轮为原始宽高的 1/8，第 8–21 轮为 1/4，第 22–250 轮为 1/2。"],["目标视角输出","在给定相机位姿和时刻渲染 RGB 参考与支撑掩码，供 LeapFM 使用。"]]
   },
   fm: {
     heading: "让七个镜头共享场景变化", figure: "LeapFM 训练：三阶段预训练与适配器后训练",
@@ -40,7 +40,7 @@ document.addEventListener("click", event => {
   const key = trigger.dataset.figure;
   document.querySelector("#figure-title").textContent = translate(figures[key]);
   const img = document.querySelector("#large-figure");
-  img.src = "assets/"+key+".jpg";
+  img.src = "assets/"+key+".jpg" + (key === "data" ? "?v=fig2" : "");
   img.alt = translate(figures[key]);
   dialog.showModal();
 });

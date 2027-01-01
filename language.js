@@ -14,7 +14,7 @@ const translations = {
   "分组件表示": "Scene components",
   "背景、路面、刚体、可变形参与者、阴影与天穹六类组件分别建模。参与者与其阴影拥有独立位姿，移动目标时道路几何保持不变。": "Background, road, rigid actors, deformable actors, shadows and a sky cubemap are modeled separately. Actors and their shadows have their own poses, so moving an actor leaves the road geometry in place.",
   "三阶段逐场景拟合": "Per-scene fitting in three stages",
-  "先优化背景与天穹（第 1–70 轮），再拟合路面、参与者与阴影（71–210 轮），最后联合细化（211–250 轮）；渲染分辨率依次为 1/8、1/4 与 1/2。": "Fit background and sky first (epochs 1–70), then road, actors and shadows (71–210), before joint refinement (211–250). Render resolution progresses from 1/8 to 1/4 and 1/2.",
+  "先优化背景与天穹（第 1–70 轮），再拟合路面、参与者与阴影（71–210 轮），最后联合细化（211–250 轮）。渲染分辨率另按轮次调整，第 1–7 轮为原始宽高的 1/8，第 8–21 轮为 1/4，第 22–250 轮为 1/2。": "Fit background and sky first (epochs 1–70), then road, actors and shadows (71–210), before joint refinement (211–250). On a separate schedule, render width and height increase from 1/8 of the sensor dimensions (epochs 1–7) to 1/4 (8–21) and 1/2 (22–250).",
   "目标视角输出": "Target-view references",
   "在给定相机位姿和时刻渲染 RGB 参考与支撑掩码，供 LeapFM 使用。": "Render an RGB reference and a support mask for LeapFM at a specified camera pose and time.",
 
